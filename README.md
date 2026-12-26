@@ -1,57 +1,105 @@
-# Santa Arte
+# Santa Arte — Catálogo Web
 
-Ateliê catarinense de peças artesanais em gesso e impressão 3D. Este repositório guarda o site da Santa Arte, feito para apresentar o trabalho do ateliê e facilitar o contato de quem quer conhecer ou encomendar uma peça.
+Projeto de portfólio desenvolvido para um ateliê de Santa Catarina que produz peças artesanais em gesso e impressão 3D. O site apresenta o catálogo de produtos, permite a escolha de cores, a montagem de uma sacola de pedidos e o contato para encomendas personalizadas.
 
-## Sobre o ateliê
+O projeto foi conduzido com foco em três frentes: **análise de requisitos**, **estruturação de dados** e **validação funcional (QA)**.
 
-A Santa Arte nasceu em Santa Catarina, do encontro entre o trabalho manual e a tecnologia. De um lado está o gesso: moldagem, lixamento e pintura peça a peça, no ritmo de quem faz. Do outro, a impressão 3D, que ajuda a criar formas novas, reproduzir detalhes delicados e desenvolver peças sob encomenda.
+## Contexto e problema
 
-Cada item passa pelas nossas mãos mais de uma vez — na modelagem ou na impressão, no acabamento, na pintura e na conferência final antes do envio. Por isso, mesmo peças de uma mesma série têm pequenas diferenças: é a marca do trabalho artesanal.
+O ateliê atendia clientes por mensagens, sem um catálogo organizado. Fotos, preços e opções de cor eram enviados manualmente a cada atendimento, o que gerava retrabalho, informações inconsistentes e dificuldade para o cliente montar um pedido.
 
-## O que tem no site
+A solução foi uma página única e autossuficiente (`index.html`), sem dependência de servidor ou instalação, que centraliza catálogo, personalização, sacola e contato.
 
-- Apresentação do ateliê e do trabalho artesanal;
-- Catálogo com 12 produtos, com fotos, preços e informações de cada peça;
-- Escolha de cores para personalizar a sua peça;
-- Sacola para montar o pedido antes de falar com a gente;
-- Área de contato para encomendas, dúvidas e orçamentos.
+## Análise de requisitos
 
-## Catálogo e cores
+Os requisitos foram levantados a partir da rotina de atendimento do ateliê e organizados antes da implementação.
 
-No catálogo você encontra as peças disponíveis, com foto, descrição e preço. Muitas delas podem ser feitas na cor que você preferir: é só escolher a tonalidade na hora de montar o pedido. Se tiver uma cor específica em mente, fale com a gente antes de fechar que confirmamos a possibilidade.
+### Requisitos funcionais
 
-Como o acabamento é manual, pequenas variações de tom e textura podem acontecer — fazem parte do caráter de cada peça.
+| ID | Requisito |
+|---|---|
+| RF01 | Exibir catálogo com 12 produtos, foto, descrição e preço |
+| RF02 | Permitir a escolha de cor por produto |
+| RF03 | Adicionar e remover itens da sacola, com ajuste de quantidades |
+| RF04 | Calcular e exibir o resumo do pedido |
+| RF05 | Apresentar seção de peças personalizadas e encomendas |
+| RF06 | Disponibilizar canais de contato para fechamento do pedido |
 
-## Sacola e pedidos
+### Requisitos não funcionais
 
-Na página do catálogo, você adiciona as peças à sacola, ajusta as quantidades e confere o resumo. Ao finalizar, o pedido é encaminhado para o ateliê, que confirma a disponibilidade, o prazo de produção e a forma de entrega ou retirada.
+| ID | Requisito |
+|---|---|
+| RNF01 | Funcionar em um único arquivo, sem servidor e sem instalação |
+| RNF02 | Ser utilizável em celular e computador (layout responsivo) |
+| RNF03 | Manter textos, preços e cores consistentes em toda a página |
+| RNF04 | Permitir atualização do catálogo com alteração mínima de código |
 
-Peças personalizadas e encomendas têm prazo próprio, combinado na confirmação do pedido.
+## Estrutura de dados
 
-## Como abrir
+Os dados do catálogo foram modelados de forma estruturada, com entidades e atributos definidos, seguindo a lógica de um modelo relacional:
 
-O site inteiro está em um único arquivo: [`index.html`](index.html). Para ver a página no seu computador, baixe esse arquivo e abra no navegador — não é preciso instalar nada.
+| Entidade | Atributos principais |
+|---|---|
+| Produto | nome, descrição, preço, foto, categoria |
+| Cor | nome, código hexadecimal, disponibilidade por produto |
+| Item da sacola | produto, cor selecionada, quantidade, subtotal |
+| Pedido | itens, valor total, dados de contato do cliente |
 
-## Arquivos
+Na versão atual, os registros ficam estruturados na própria página. A modelagem foi pensada para migração futura para um banco de dados relacional (por exemplo, PostgreSQL ou MySQL), com tabelas correspondentes às entidades acima e relacionamentos entre produto, cor e itens do pedido.
 
-- `index.html` — página completa do site, com apresentação, catálogo, cores, sacola e contato;
-- `README.md` — este documento.
+## Funcionalidades entregues
 
-## Cuidados com as peças
+- Catálogo com 12 produtos, fotos, descrições e preços;
+- Seleção de cores por produto;
+- Sacola com inclusão, remoção e ajuste de quantidades;
+- Resumo do pedido com cálculo de valores;
+- Seção de peças personalizadas;
+- Contato direto por e-mail e Instagram.
 
-- Evite exposição prolongada à umidade e ao sol direto;
-- Limpe com pano seco ou levemente umedecido, sem produtos abrasivos;
-- Peças em gesso são delicadas: manuseie com cuidado e apoie em superfície estável.
+## Validação e QA
+
+A entrega foi validada com testes funcionais manuais, cobrindo os fluxos principais e casos de borda:
+
+| Cenário | Resultado esperado |
+|---|---|
+| Adicionar produto à sacola | Item aparece na sacola com cor e preço corretos |
+| Alterar quantidade | Subtotal e total recalculados |
+| Remover item | Item sai da sacola e o total é atualizado |
+| Trocar a cor do produto | Cor selecionada refletida no item do pedido |
+| Sacola vazia | Resumo exibido sem valores incorretos |
+| Acesso pelo celular | Layout legível e botões utilizáveis |
+| Links de contato | E-mail e Instagram abrem nos destinos corretos |
+
+Também foram conferidos consistência de preços entre catálogo e sacola, ortografia dos textos e comportamento da página sem conexão, já que o arquivo é autossuficiente.
+
+## Tecnologias
+
+- HTML, CSS e JavaScript em arquivo único;
+- Git e GitHub para versionamento, com histórico de commits descritivos;
+- Documentação em Markdown.
+
+## Como executar
+
+Baixe o arquivo [`index.html`](index.html) e abra no navegador. Não é necessário instalar dependências nem configurar servidor.
+
+## Estrutura do repositório
+
+```text
+santa-arte/
+├── index.html   # Página completa: catálogo, cores, sacola e contato
+└── README.md    # Documentação do projeto
+```
+
+## Competências demonstradas
+
+- Levantamento e documentação de requisitos funcionais e não funcionais;
+- Modelagem de dados e organização de catálogo de produtos;
+- Planejamento e execução de testes funcionais (QA);
+- Versionamento com Git e GitHub;
+- Documentação técnica objetiva.
 
 ## Contato
 
-Quer encomendar, tirar uma dúvida ou pedir um orçamento? Fale com a gente:
-
-- E-mail: santaartesc2025@gmail.com
-- Instagram: [@santa_artesc](https://www.instagram.com/santa_artesc)
-
-Respondemos com carinho e ajudamos a escolher a peça certa — seja para a sua casa, para um presente ou para uma ocasião especial.
-
----
-
-Feito à mão em Santa Catarina, com gesso, impressão 3D e muito carinho.
+- GitHub: [@Vitriacorrea](https://github.com/Vitriacorrea)
+- E-mail do ateliê: santaartesc2025@gmail.com
+- Instagram do ateliê: [@santa_artesc](https://www.instagram.com/santa_artesc)
