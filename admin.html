@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Editar catálogo · Santa Arte</title><link rel="icon" href="logo.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#f6efe3;color:#4a2c22}
+header{display:flex;gap:12px;align-items:center;padding:16px;background:#fff8ec;border-bottom:1px solid #e4d3b8;position:sticky;top:0;z-index:2}
+header img{width:52px;height:52px;border-radius:50%;object-fit:cover}h1{font-family:Georgia,serif;margin:0;font-size:24px}
+main{max-width:760px;margin:auto;padding:16px}.card{background:#fffdf8;border:1px solid #e4d3b8;border-radius:16px;padding:16px;margin:14px 0}
+label{display:block;font-weight:650;margin:12px 0 5px}input,textarea,select{width:100%;padding:12px;border:1px solid #cdb894;border-radius:10px;font:inherit;background:white}
+textarea{min-height:96px}button{border:0;border-radius:999px;padding:12px 18px;font:inherit;font-weight:700;background:#6b3f2d;color:white;cursor:pointer}
+button.secondary{background:#e9dbc3;color:#4a2c22}button.danger{background:#9c3d2e}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+.produto img{width:100%;max-height:260px;object-fit:cover;border-radius:12px;background:#eee}.muted{color:#7a6558}.ok{color:#276738;font-weight:700}.erro{color:#9c3d2e;font-weight:700}
+details summary{font-weight:800;cursor:pointer}small{display:block;margin-top:5px;color:#7a6558}
+</style></head><body>
+<header><img src="logo.png" alt="Logo Santa Arte"><div><h1>Editar catálogo</h1><div class="muted">Santa Arte · só para a Vi</div></div></header>
+<main>
+<section class="card"><h2>Acesso ao GitHub</h2>
+<p>Cole aqui o token pessoal criado só para o repositório <strong>Vitriacorrea/santa-arte</strong>, com permissão <strong>Contents: Read and write</strong>. Ele fica guardado apenas neste navegador.</p>
+<label for="token">Token do GitHub</label><input id="token" type="password" autocomplete="off" placeholder="github_pat_...">
+<div class="row" style="margin-top:12px"><button id="salvarToken">Guardar neste aparelho</button><button id="apagarToken" class="secondary">Apagar token</button></div>
+<p id="status"></p></section>
+<div class="row"><button id="adicionar">+ Adicionar produto</button><button id="publicar">Salvar e publicar no site</button></div>
+<p class="muted">Ao publicar, o arquivo produtos.json é atualizado no GitHub e o site público muda em seguida.</p>
+<div id="lista"></div>
+</main>
+<script>
+const OWNER='Vitriacorrea', REPO='santa-arte', BRANCH='main';
+let produtos=[], sha=null;
+const $=id=>document.getElementById(id);
+const token=()=>localStorage.getItem('santaArteGithubToken')||'';
+function status(msg,cls=''){ $('status').textContent=msg; $('status').className=cls; }
+$('token').value=token();
+$('salvarToken').onclick=()=>{localStorage.setItem('santaArteGithubToken',$('token').value.trim());status('Token guardado neste aparelho.','ok');carregar();};
+$('apagarToken').onclick=()=>{localStorage.removeItem('santaArteGithubToken');$('token').value='';status('Token apagado deste aparelho.','ok');};
+function headers(){return {'Accept':'application/vnd.github+json','Authorization':'Bearer '+token(),'X-GitHub-Api-Version':'2022-11-28'};}
+function b64ToText(b64){const bin=atob(b64.replace(/\n/g,''));const bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));return new TextDecoder().decode(bytes);}
+function textToB64(text){const bytes=new TextEncoder().encode(text);let bin='';bytes.forEach(b=>bin+=String.fromCharCode(b));return btoa(bin);}
+async function api(path,opts={}){const r=await fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+path,{...opts,headers:{...headers(),...(opts.headers||{})}});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.message||('Erro '+r.status));return d;}
+async function carregar(){
+ try{
+  if(token()){const d=await api('/contents/produtos.json?ref='+BRANCH);sha=d.sha;produtos=JSON.parse(b64ToText(d.content));}
+  else{const r=await fetch('produtos.json',{cache:'no-store'});produtos=await r.json();}
+  if(!Array.isArray(produtos))produtos=produtos.produtos||[];
+  render();status(produtos.length+' produtos carregados.','ok');
+ }catch(e){status('Não consegui carregar: '+e.message,'erro');}
+}
+function campo(p,i,key,label,type='text'){return `<label>${label}</label><input data-i="${i}" data-k="${key}" type="${type}" value="${String(p[key]??'').replaceAll('"','&quot;')}">`;}
+function render(){
+ $('lista').innerHTML=produtos.map((p,i)=>`<section class="card produto">
+ ${p.fotos&&p.fotos[0]?`<img src="${p.fotos[0]}" alt="">`:''}
+ <h2>${p.nome||'Produto novo'}</h2>
+ ${campo(p,i,'nome','Nome')}
+ <div class="row"><div>${campo(p,i,'preco','Preço (ex.: 49.90)','number')}</div><div>${campo(p,i,'tamanho','Tamanho')}</div></div>
+ <div class="row"><div><label>Categoria</label><select data-i="${i}" data-k="cat"><option value="gesso" ${p.cat==='gesso'?'selected':''}>Gesso</option><option value="3d" ${p.cat==='3d'?'selected':''}>Impressão 3D</option></select></div>
+ <div>${campo(p,i,'material','Material')}</div></div>
+ ${campo(p,i,'tag','Etiqueta')}
+ <label>Descrição</label><textarea data-i="${i}" data-k="desc">${p.desc||''}</textarea>
+ <label>Foto principal (endereço ou caminho)</label><input data-i="${i}" data-k="fotoUrl" value="${(p.fotos&&p.fotos[0])||''}" placeholder="fotos/nome.jpg ou https://...">
+ <label>Ou enviar foto nova</label><input type="file" accept="image/*" data-upload="${i}">
+ <small>A foto enviada vira arquivo na pasta fotos do repositório ao publicar.</small>
+ <div class="row" style="margin-top:14px"><button class="danger" data-remover="${i}">Remover produto</button></div>
+ </section>`).join('');
+ document.querySelectorAll('[data-i]').forEach(el=>el.addEventListener('input',()=>{
+   const p=produtos[+el.dataset.i],k=el.dataset.k;
+   if(k==='fotoUrl'){p.fotos=p.fotos||[];p.fotos[0]=el.value.trim();}
+   else if(k==='preco')p.preco=parseFloat(el.value.replace(',','.'))||0;
+   else p[k]=el.value;
+   if(k==='cat'){p.tag=p.cat==='gesso'?'Gesso artesanal':'Impressão 3D';p.material=p.tag;}
+ }));
+ document.querySelectorAll('[data-remover]').forEach(b=>b.onclick=()=>{if(confirm('Remover este produto do catálogo?')){produtos.splice(+b.dataset.remover,1);render();}});
+ document.querySelectorAll('[data-upload]').forEach(inp=>inp.onchange=async()=>{
+   const file=inp.files[0];if(!file)return;const i=+inp.dataset.upload;
+   const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
+   const path='fotos/'+(produtos[i].id||('produto-'+Date.now()))+'-'+Date.now()+'.'+ext;
+   produtos[i]._upload={path,file};produtos[i].fotos=produtos[i].fotos||[];produtos[i].fotos[0]=path;
+   status('Foto pronta para enviar ao publicar: '+path,'ok');render();
+ });
+}
+$('adicionar').onclick=()=>{produtos.push({id:'produto-'+Date.now(),cat:'3d',tag:'Impressão 3D',nome:'Produto novo',preco:0,desc:'',tamanho:'',material:'Impressão 3D',fotos:[]});render();window.scrollTo(0,document.body.scrollHeight);};
+async function enviarFoto(upload){
+ const buf=await upload.file.arrayBuffer();let bin='';new Uint8Array(buf).forEach(b=>bin+=String.fromCharCode(b));
+ let oldSha=null;try{oldSha=(await api('/contents/'+upload.path+'?ref='+BRANCH)).sha;}catch(e){}
+ await api('/contents/'+upload.path,{method:'PUT',body:JSON.stringify({message:'Adiciona foto de produto ao catálogo',content:btoa(bin),branch:BRANCH,...(oldSha?{sha:oldSha}:{})})});
+}
+$('publicar').onclick=async()=>{
+ if(!token()){status('Cole e guarde o token primeiro.','erro');return;}
+ try{
+  status('Publicando...');
+  for(const p of produtos){if(p._upload){await enviarFoto(p._upload);delete p._upload;}}
+  if(!sha){try{sha=(await api('/contents/produtos.json?ref='+BRANCH)).sha;}catch(e){}}
+  const d=await api('/contents/produtos.json',{method:'PUT',body:JSON.stringify({message:'Atualiza catálogo de produtos',content:textToB64(JSON.stringify(produtos,null,2)+'\n'),branch:BRANCH,...(sha?{sha}:{})})});
+  sha=d.content.sha;status('Publicado. O site atualiza em seguida.','ok');
+ }catch(e){status('Não consegui publicar: '+e.message,'erro');}
+};
+carregar();
+</script></body></html>

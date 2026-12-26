@@ -1,0 +1,174 @@
+[
+  {
+    "id": "praia-do-sonho",
+    "cat": "gesso",
+    "tag": "Gesso artesanal",
+    "nome": "Bandeja Praia do Sonho",
+    "preco": 49.9,
+    "desc": "Bandeja ondulada de gesso cor de areia, feita à mão por mim. Boa pra largar anel, brinco e pulseira quando você chega em casa. Como faço uma por uma, nenhuma sai igualzinha à outra.",
+    "tamanho": "21 × 15 cm",
+    "material": "Gesso artesanal",
+    "corFixa": "Areia",
+    "corHex": "#e7d8bd",
+    "fotos": [
+      "fotos/praia-do-sonho-1.jpg"
+    ]
+  },
+  {
+    "id": "praia-mole",
+    "cat": "gesso",
+    "tag": "Gesso artesanal",
+    "nome": "Bandeja Praia Mole",
+    "preco": 49.9,
+    "desc": "Bandeja ondulada de gesso azul marmorizado, bem cor de mar batendo na pedra. Pra deixar anel, brinco e o que você tira no fim do dia. O marmorizado muda toda vez, então a sua vai ser só sua.",
+    "tamanho": "21 × 15 cm",
+    "material": "Gesso artesanal",
+    "corFixa": "Azul marmorizado",
+    "corHex": "#7d9db5",
+    "fotos": [
+      "fotos/praia-mole-1.jpg"
+    ]
+  },
+  {
+    "id": "jurere",
+    "cat": "gesso",
+    "tag": "Gesso artesanal",
+    "nome": "Bandeja Jurerê",
+    "preco": 34.9,
+    "desc": "Bandeja oval de gesso rosa marmorizado, feita à mão. Cabe gloss, brinco, chave, uma velinha — o que estiver perdido pela bancada. O desenho do rosa nunca se repete.",
+    "tamanho": "18 × 9,5 cm",
+    "material": "Gesso artesanal",
+    "corFixa": "Rosa marmorizado",
+    "corHex": "#e3b7b0",
+    "fotos": [
+      "fotos/jurere-1.jpg"
+    ]
+  },
+  {
+    "id": "daniela",
+    "cat": "gesso",
+    "tag": "Gesso artesanal",
+    "nome": "Bandeja Daniela",
+    "preco": 34.9,
+    "desc": "Bandeja oval de gesso amarelo manteiga, daquele amarelinho clarinho que alegra o banheiro. Pra gloss, brinco, chave ou uma vela. Faço uma por uma, então sempre tem um detalhezinho diferente.",
+    "tamanho": "18 × 9,5 cm",
+    "material": "Gesso artesanal",
+    "corFixa": "Amarelo manteiga",
+    "corHex": "#eed9a0",
+    "fotos": [
+      "fotos/daniela-1.jpg"
+    ]
+  },
+  {
+    "id": "santo-antonio",
+    "cat": "gesso",
+    "tag": "Gesso artesanal",
+    "nome": "Bandeja Santo Antônio",
+    "preco": 34.9,
+    "desc": "Bandeja oval de gesso marrom, bem tom de madeira. Combina com tudo e esconde bem o uso do dia a dia. Pra gloss, brinco, chave ou uma velinha acesa no banho.",
+    "tamanho": "18 × 9,5 cm",
+    "material": "Gesso artesanal",
+    "corFixa": "Marrom",
+    "corHex": "#7a4b2a",
+    "fotos": [
+      "fotos/santo-antonio-1.jpg"
+    ]
+  },
+  {
+    "id": "expositor",
+    "cat": "3d",
+    "tag": "Impressão 3D",
+    "nome": "Expositor Nuvem 3 Níveis",
+    "preco": 59.9,
+    "desc": "Expositor de nuvem com três andares, impresso em 3D aqui no ateliê. Seus perfumes param de ficar escondidos atrás um do outro. Você escolhe a cor na hora de pedir.",
+    "tamanho": "15 × 17,8 × 14,6 cm",
+    "material": "Impressão 3D",
+    "fotos": [
+      "fotos/expositor-1.jpg"
+    ]
+  },
+  {
+    "id": "organizador",
+    "cat": "3d",
+    "tag": "Impressão 3D",
+    "nome": "Organizador Modular",
+    "preco": 89.9,
+    "desc": "Três módulos que empilham, mais o potinho de pincéis que encaixa em cima. Você monta do jeito que funciona na sua rotina, não do meu. Impresso sob encomenda, na cor que você escolher.",
+    "tamanho": "17 × 11,5 cm (módulos de 3,8 cm)",
+    "material": "Impressão 3D",
+    "fotos": [
+      "fotos/organizador-1.jpg"
+    ]
+  },
+  {
+    "id": "concha",
+    "cat": "3d",
+    "tag": "Impressão 3D",
+    "nome": "Concha Pérola",
+    "preco": 44.9,
+    "desc": "Porta-joias de concha, com tampa que abre e três espacinhos dentro. Pra guardar o que você usa todo dia sem deixar espalhado. Você escolhe a cor — no creme ela fica bem conchinha de verdade.",
+    "tamanho": "12 × 12 cm",
+    "material": "Impressão 3D",
+    "fotos": [
+      "fotos/concha-1.jpg",
+      "fotos/concha-2.jpg",
+      "fotos/concha-3.jpg"
+    ]
+  },
+  {
+    "id": "bailarina",
+    "cat": "3d",
+    "tag": "Lançamento",
+    "nome": "Bailarina",
+    "preco": 49.9,
+    "desc": "Bailarina impressa em 3D, pra enfeitar prateleira, bancada ou mesa de cabeceira. Ela fica bonita de qualquer ângulo — olha as fotos. Na cor que você escolher.",
+    "tamanho": "13,5 cm de altura",
+    "material": "Impressão 3D",
+    "fotos": [
+      "fotos/bailarina-1.jpg",
+      "fotos/bailarina-2.jpg",
+      "fotos/bailarina-3.jpg",
+      "fotos/bailarina-4.jpg"
+    ]
+  },
+  {
+    "id": "campeche",
+    "cat": "3d",
+    "tag": "Impressão 3D",
+    "nome": "Bandeja Campeche",
+    "preco": 29.9,
+    "desc": "Bandeja oval impressa em 3D, com nome de uma das praias que eu mais gosto da Ilha. Pra anel, brinco e tudo que você tira antes de dormir. Você escolhe a cor.",
+    "tamanho": "17 × 11 cm",
+    "material": "Impressão 3D",
+    "fotos": [
+      "fotos/campeche-1.jpg"
+    ]
+  },
+  {
+    "id": "mocambique",
+    "cat": "3d",
+    "tag": "Impressão 3D",
+    "nome": "Bandeja Moçambique Pequena",
+    "preco": 24.9,
+    "desc": "Bandejinha nuvem impressa em 3D, do tamanho certinho pra caber dentro da Campeche. Boa pras miudezas: anel, brinco, gloss. Na cor que você escolher.",
+    "tamanho": "14 × 8 cm",
+    "material": "Impressão 3D",
+    "fotos": [
+      "fotos/mocambique-1.jpg"
+    ]
+  },
+  {
+    "id": "jogo",
+    "cat": "3d",
+    "tag": "Impressão 3D",
+    "nome": "Jogo da Velha de Viagem",
+    "preco": 44.9,
+    "desc": "Jogo da velha pequenininho, com caixinha e tampa pra levar na bolsa. Pra fila, viagem e café sem ficar no celular. Você escolhe a cor.",
+    "tamanho": "10,5 cm",
+    "material": "Impressão 3D",
+    "fotos": [
+      "fotos/jogo-1.jpg",
+      "fotos/jogo-2.jpg"
+    ]
+  }
+]
