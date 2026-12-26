@@ -6,43 +6,52 @@ Ateliê catarinense de peças artesanais em gesso e impressão 3D. Este reposit�
 
 A Santa Arte nasceu em Santa Catarina, do encontro entre o trabalho manual e a tecnologia. De um lado está o gesso: moldagem, lixamento e pintura peça a peça, no ritmo de quem faz. Do outro, a impressão 3D, que ajuda a criar formas novas, reproduzir detalhes delicados e desenvolver peças sob encomenda.
 
-Cada item passa pelas nossas mãos mais de uma vez — na modelagem ou na impressão, no acabamento, na pintura e na conferência final antes do envio. Por isso, mesmo peças de uma mesma série têm pequenas diferenças entre si.
+Cada item passa pelas nossas mãos mais de uma vez — na modelagem ou na impressão, no acabamento, na pintura e na conferência final antes do envio. Por isso, mesmo peças de uma mesma série têm pequenas diferenças: é a marca do trabalho artesanal.
 
 ## O que tem no site
 
 - Apresentação do ateliê e do trabalho artesanal;
-- Catálogo com 12 produtos;
-- Opções de cores para as peças;
-- Sacola para reunir os itens de interesse antes de falar com o ateliê;
-- Contato por WhatsApp, e-mail e Instagram;
-- Leitura confortável no celular, no tablet e no computador.
+- Catálogo com 12 produtos, com fotos, preços e informações de cada peça;
+- Escolha de cores para personalizar a sua peça;
+- Sacola para montar o pedido antes de falar com a gente;
+- Área de contato para encomendas, dúvidas e orçamentos.
 
-A sacola serve para organizar o pedido. A confirmação de disponibilidade, prazo e entrega é feita diretamente com o ateliê, no atendimento.
+## Catálogo e cores
+
+No catálogo você encontra as peças disponíveis, com foto, descrição e preço. Muitas delas podem ser feitas na cor que você preferir: é só escolher a tonalidade na hora de montar o pedido. Se tiver uma cor específica em mente, fale com a gente antes de fechar que confirmamos a possibilidade.
+
+Como o acabamento é manual, pequenas variações de tom e textura podem acontecer — fazem parte do caráter de cada peça.
+
+## Sacola e pedidos
+
+Na página do catálogo, você adiciona as peças à sacola, ajusta as quantidades e confere o resumo. Ao finalizar, o pedido é encaminhado para o ateliê, que confirma a disponibilidade, o prazo de produção e a forma de entrega ou retirada.
+
+Peças personalizadas e encomendas têm prazo próprio, combinado na confirmação do pedido.
 
 ## Como abrir
 
-Não precisa instalar nada. Baixe os arquivos deste repositório e abra o `index.html` no navegador. Ele leva direto para a página do site, que está em `santa-arte.html`.
+O site inteiro está em um único arquivo: [`index.html`](index.html). Para ver a página no seu computador, baixe esse arquivo e abra no navegador — não é preciso instalar nada.
 
 ## Arquivos
 
-- `index.html` — entrada do site;
-- `santa-arte.html` — página completa da Santa Arte, com o conteúdo, o visual e o funcionamento reunidos em um único arquivo;
-- `README.md` — este texto, com a apresentação do projeto.
+- `index.html` — página completa do site, com apresentação, catálogo, cores, sacola e contato;
+- `README.md` — este documento.
 
-## Como o site foi feito
+## Cuidados com as peças
 
-O site usa HTML, CSS e JavaScript, sem depender de um servidor próprio para ser aberto. O visual se adapta a telas de tamanhos diferentes, e os contatos levam para os canais oficiais do ateliê. Como é uma página de apresentação e catálogo, nenhum pagamento é feito dentro do site.
-
-## Situação atual
-
-O repositório está organizado como portfólio do ateliê. O site ainda não foi publicado pelo GitHub Pages; essa publicação só será feita depois de uma confirmação.
+- Evite exposição prolongada à umidade e ao sol direto;
+- Limpe com pano seco ou levemente umedecido, sem produtos abrasivos;
+- Peças em gesso são delicadas: manuseie com cuidado e apoie em superfície estável.
 
 ## Contato
 
+Quer encomendar, tirar uma dúvida ou pedir um orçamento? Fale com a gente:
+
 - E-mail: santaartesc2025@gmail.com
-- Instagram: [@santa_artesc](https://www.instagram.com/santa_artesc/)
-- WhatsApp: pelo botão de contato no site
+- Instagram: [@santa_artesc](https://www.instagram.com/santa_artesc)
 
-## Direitos de uso
+Respondemos com carinho e ajudamos a escolher a peça certa — seja para a sua casa, para um presente ou para uma ocasião especial.
 
-Este repositório não tem licença aberta. Os textos, as imagens e a identidade da Santa Arte pertencem ao ateliê e não devem ser reutilizados sem autorização.
+---
+
+Feito à mão em Santa Catarina, com gesso, impressão 3D e muito carinho.
