@@ -1,0 +1,1 @@
+{"devDependencies":{"wrangler":"^4.0.0"},"name":"santa-arte-frete","private":true,"scripts":{"deploy":"wrangler deploy","dev":"wrangler dev","test":"node --test"},"type":"module","version":"1.0.0"}

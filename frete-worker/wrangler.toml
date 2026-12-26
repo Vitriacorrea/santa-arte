@@ -1,0 +1,13 @@
+name = "santa-arte-frete"
+main = "src/index.js"
+compatibility_date = "2026-12-26"
+workers_dev = true
+
+[vars]
+CATALOGO_URL = "https://vitriacorrea.github.io/santa-arte/produtos.json"
+SUPERFRETE_AMBIENTE = "producao"
+PERMITIR_MEDIDAS_PROVISORIAS = "false"
+
+# Configurar fora do repositório:
+# - CEP_ORIGEM: variável comum no painel da Cloudflare
+# - SUPERFRETE_TOKEN: secret no painel da Cloudflare ou com wrangler secret put
