@@ -125,7 +125,10 @@ async function carregarProdutos(env) {
     headers: { Accept: "application/json" },
     cf: { cacheTtl: 300, cacheEverything: true },
   });
-  if (!resposta.ok) throw new Error("Catálogo indisponível.");
+  if (!resposta.ok) {
+    console.error("Falha ao carregar catálogo", { status: resposta.status });
+    throw new Error("Catálogo indisponível.");
+  }
   const produtos = await resposta.json();
   if (!Array.isArray(produtos)) throw new Error("Catálogo inválido.");
   return produtos;
@@ -208,6 +211,11 @@ export async function handleRequest(request, env) {
 
     const dados = await resposta.json().catch(() => null);
     if (!resposta.ok) {
+      console.error("SuperFrete recusou a cotação", {
+        status: resposta.status,
+        mensagem:
+          dados?.message || dados?.error || dados?.errors || "sem mensagem",
+      });
       return respostaJson(origem, 502, {
         erro: "Não foi possível consultar as transportadoras agora.",
       });
@@ -217,7 +225,11 @@ export async function handleRequest(request, env) {
     if (cacheCotacoes.size >= 200) cacheCotacoes.clear();
     cacheCotacoes.set(chaveCache, { criadoEm: Date.now(), dados: resultado });
     return respostaJson(origem, 200, resultado);
-  } catch {
+  } catch (erro) {
+    console.error("Falha interna no cálculo de frete", {
+      nome: erro?.name || "Error",
+      mensagem: erro?.message || "sem mensagem",
+    });
     return respostaJson(origem, 502, {
       erro: "Não foi possível calcular o frete agora.",
     });
