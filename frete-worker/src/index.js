@@ -129,8 +129,15 @@ async function carregarProdutos(env) {
     console.error("Falha ao carregar catálogo", { status: resposta.status });
     throw new Error("Catálogo indisponível.");
   }
-  const produtos = await resposta.json();
-  if (!Array.isArray(produtos)) throw new Error("Catálogo inválido.");
+  const dados = await resposta.json();
+  const produtos = Array.isArray(dados) ? dados : dados?.produtos;
+  if (!Array.isArray(produtos)) {
+    console.error("Falha ao carregar catálogo", {
+      status: resposta.status,
+      formato: "inválido",
+    });
+    throw new Error("Catálogo inválido.");
+  }
   return produtos;
 }
 
