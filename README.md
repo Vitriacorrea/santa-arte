@@ -1,50 +1,48 @@
 # Santa Arte
 
-Ateliê catarinense de peças artesanais em gesso e impressão 3D — objetos decorativos, religiosos e personalizados, feitos com calma, cuidado e acabamento à mão.
+Ateliê catarinense de peças artesanais em gesso e impressão 3D. Este repositório guarda o site da Santa Arte, feito para apresentar o trabalho do ateliê e facilitar o contato de quem quer conhecer ou encomendar uma peça.
 
 ## Sobre o ateliê
 
-A Santa Arte nasceu em Santa Catarina do encontro entre o trabalho manual e a tecnologia. De um lado, o gesso: moldagem, lixamento e pintura peça a peça, no ritmo de quem faz. Do outro, a impressão 3D, que permite criar formas novas, reproduzir detalhes delicados e desenvolver peças sob encomenda.
+A Santa Arte nasceu em Santa Catarina, do encontro entre o trabalho manual e a tecnologia. De um lado está o gesso: moldagem, lixamento e pintura peça a peça, no ritmo de quem faz. Do outro, a impressão 3D, que ajuda a criar formas novas, reproduzir detalhes delicados e desenvolver peças sob encomenda.
 
-Cada item que sai do ateliê passa pelas nossas mãos mais de uma vez — na modelagem ou impressão, no acabamento, na pintura e na conferência final antes do envio. É esse cuidado que faz cada peça ser única, mesmo quando faz parte de uma série.
+Cada item passa pelas nossas mãos mais de uma vez — na modelagem ou na impressão, no acabamento, na pintura e na conferência final antes do envio. Por isso, mesmo peças de uma mesma série têm pequenas diferenças entre si.
 
-## O que fazemos
+## O que tem no site
 
-- **Peças em gesso** — imagens, objetos decorativos e itens para o lar, moldados e acabados artesanalmente.
-- **Impressão 3D** — peças modeladas e impressas no ateliê, ideais para formas detalhadas e projetos personalizados.
-- **Personalização** — cores, acabamentos e detalhes escolhidos com você, para a peça combinar com o seu espaço ou com quem vai recebê-la de presente.
-- **Encomendas** — projetos especiais sob consulta, do desenho inicial à peça pronta.
+- Apresentação do ateliê e do trabalho artesanal;
+- Catálogo com 12 produtos;
+- Opções de cores para as peças;
+- Sacola para reunir os itens de interesse antes de falar com o ateliê;
+- Contato por WhatsApp, e-mail e Instagram;
+- Leitura confortável no celular, no tablet e no computador.
 
-## Catálogo
+A sacola serve para organizar o pedido. A confirmação de disponibilidade, prazo e entrega é feita diretamente com o ateliê, no atendimento.
 
-O catálogo completo está na página do projeto, no arquivo [`index.html`](index.html) deste repositório. Lá você encontra as peças disponíveis, fotos, descrições e as opções de cada item.
+## Como abrir
 
-Para ver a página no seu computador, basta baixar o arquivo `index.html` e abri-lo no navegador — não é preciso instalar nada.
+Não precisa instalar nada. Baixe os arquivos deste repositório e abra o `index.html` no navegador. Ele leva direto para a página do site, que está em `santa-arte.html`.
 
-## Cores e personalização
+## Arquivos
 
-Muitas peças podem ser feitas na cor que você preferir. No catálogo, cada item mostra as opções de cor e acabamento disponíveis; se você tiver uma tonalidade específica em mente, fale com a gente antes de fechar o pedido que confirmamos a possibilidade.
+- `index.html` — entrada do site;
+- `santa-arte.html` — página completa da Santa Arte, com o conteúdo, o visual e o funcionamento reunidos em um único arquivo;
+- `README.md` — este texto, com a apresentação do projeto.
 
-Como o acabamento é manual, pequenas variações de tom e textura podem acontecer — fazem parte do caráter artesanal de cada peça.
+## Como o site foi feito
 
-## Sacola e pedidos
+O site usa HTML, CSS e JavaScript, sem depender de um servidor próprio para ser aberto. O visual se adapta a telas de tamanhos diferentes, e os contatos levam para os canais oficiais do ateliê. Como é uma página de apresentação e catálogo, nenhum pagamento é feito dentro do site.
 
-Na página do catálogo, você monta sua sacola com as peças escolhidas, ajusta quantidades e confere o resumo antes de enviar. Ao finalizar, o pedido é encaminhado para o ateliê, que confirma disponibilidade, prazo de produção e forma de entrega ou retirada.
+## Situação atual
 
-Peças personalizadas e encomendas têm prazo de produção próprio, combinado na confirmação do pedido.
-
-## Cuidados com as peças
-
-- Evite exposição prolongada à umidade e ao sol direto.
-- Limpe com pano seco ou levemente umedecido, sem produtos abrasivos.
-- Peças em gesso são delicadas: manuseie com cuidado e apoie em superfície estável.
+O repositório está organizado como portfólio do ateliê. O site ainda não foi publicado pelo GitHub Pages; essa publicação só será feita depois de uma confirmação.
 
 ## Contato
 
-Quer encomendar, tirar uma dúvida ou pedir um orçamento? Fale com o ateliê pelos canais indicados na página do catálogo ou abra uma conversa por aqui, no GitHub: [@Vitriacorrea](https://github.com/Vitriacorrea).
+- E-mail: santaartesc2025@gmail.com
+- Instagram: [@santa_artesc](https://www.instagram.com/santa_artesc/)
+- WhatsApp: pelo botão de contato no site
 
-Respondemos em horário comercial e adoramos ajudar a escolher a peça certa — seja para a sua casa, para um presente ou para uma ocasião especial.
+## Direitos de uso
 
----
-
-Feito à mão em Santa Catarina, com gesso, impressão 3D e muito carinho.
+Este repositório não tem licença aberta. Os textos, as imagens e a identidade da Santa Arte pertencem ao ateliê e não devem ser reutilizados sem autorização.
