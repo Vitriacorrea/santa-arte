@@ -340,6 +340,13 @@
   .resumo-frete.open{display:block}
   .resumo-frete div{display:flex;justify-content:space-between;gap:16px;margin:4px 0}
   .resumo-frete .geral{font-weight:700;font-size:18px;margin-top:8px}
+  .pagamento-field{border:0;padding:0;margin:0 0 14px}
+  .pagamento-field legend{font-size:14px;font-weight:500;margin:0 0 6px;padding:0}
+  .pagamento-opcoes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .pagamento-opcao{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:11px 12px;cursor:pointer;font-size:15px}
+  .pagamento-opcao input{width:auto;height:auto;margin:0;padding:0;accent-color:var(--accent2)}
+  .pagamento-field small{display:block;color:var(--ink2);font-weight:300;margin-top:5px}
   .drawer-foot .btn{width:100%;justify-content:center;font-size:17px}
   .toast{position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     transform:translate(-50%,20px);background:var(--accent2);color:#fff8ec;padding:14px 24px;border-radius:999px;
@@ -717,7 +724,15 @@
       <div><span>Frete escolhido</span><span id="resumoValorFrete">R$ 0,00</span></div>
       <div class="geral"><span>Total com frete</span><span id="resumoTotal">R$ 0,00</span></div>
     </div>
-    <p class="note">Produção em até 14 dias corridos, sem contar o prazo de envio. O prazo do frete começa depois que a peça fica pronta. Aceitamos Pix, débito presencial e crédito por link, com os juros do parcelamento por conta da cliente.</p>
+    <fieldset class="pagamento-field">
+      <legend>Forma de pagamento</legend>
+      <div class="pagamento-opcoes">
+        <label class="pagamento-opcao"><input type="radio" name="pagamento" value="pix" checked /> Pix</label>
+        <label class="pagamento-opcao"><input type="radio" name="pagamento" value="credito" /> Crédito por link</label>
+      </div>
+      <small>No crédito, os juros do parcelamento ficam por conta da cliente. O pagamento é confirmado na conversa, depois do fechamento do pedido.</small>
+    </fieldset>
+    <p class="note">Produção em até 14 dias corridos, sem contar o prazo de envio. O prazo do frete começa depois que a peça fica pronta. Débito só presencial, na maquininha.</p>
     <div class="drawer-actions">
       <button class="btn btn-ghost" id="continueShopping" type="button">+ Adicionar mais peças</button>
       <a class="btn btn-wa" id="sendWhats" href="https://wa.me/5548999116964" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9.2 8.8c-.9.2-1.6 1-1.5 2 .3 3.4 2.9 6 6.3 6.3 1 .1 1.8-.6 2-1.5l-2.3-.9-1 1.2c-1.6-.7-2.9-2-3.6-3.6l1.2-1-.9-2.3Z" fill="currentColor" stroke="none"/></svg>Enviar pedido no WhatsApp</a>
@@ -970,6 +985,7 @@ var SACOLA_KEY="santaArteSacolaV1";
 var FRETE_API_URL="https://santa-arte-frete.santa-arte.workers.dev/frete";
 var sacola=[]; /* {id, escolha, qtd} */
 var cepPedido="";
+var pagamentoPedido="pix";
 var freteOpcoes=[];
 var freteEscolhido=null;
 var freteAssinatura="";
@@ -983,9 +999,10 @@ try{
     });
   }
   if(typeof sacolaSalva.cep==="string") cepPedido=sacolaSalva.cep.replace(/\D/g,"").slice(0,8);
+  if(sacolaSalva.pagamento==="credito" || sacolaSalva.pagamento==="pix") pagamentoPedido=sacolaSalva.pagamento;
 }catch(e){}
 function salvarSacola(){
-  try{ localStorage.setItem(SACOLA_KEY,JSON.stringify({itens:sacola,cep:cepPedido})); }catch(e){}
+  try{ localStorage.setItem(SACOLA_KEY,JSON.stringify({itens:sacola,cep:cepPedido,pagamento:pagamentoPedido})); }catch(e){}
 }
 function cepFormatado(){
   return cepPedido.length===8 ? cepPedido.slice(0,5)+"-"+cepPedido.slice(5) : cepPedido;
@@ -1086,6 +1103,7 @@ function textoPedido(){
   }else{
     linhas.push("Consegue calcular o frete? Meu CEP é: "+cepFormatado());
   }
+  linhas.push("Forma de pagamento: "+(pagamentoPedido==="credito" ? "Crédito por link" : "Pix"));
   return linhas.join("\n");
 }
 var cepInput=document.getElementById("cepPedido");
@@ -1094,6 +1112,13 @@ cepInput.addEventListener("input",function(){
   cepPedido=cepInput.value.replace(/\D/g,"").slice(0,8);
   cepInput.value=cepFormatado();
   renderBag();
+});
+document.querySelectorAll('input[name="pagamento"]').forEach(function(opcao){
+  opcao.checked=opcao.value===pagamentoPedido;
+  opcao.addEventListener("change",function(){
+    pagamentoPedido=opcao.value;
+    renderBag();
+  });
 });
 function normalizarFrete(opcao){
   var empresa=opcao.empresa||opcao.transportadora||opcao.company?.name||opcao.company||"";
