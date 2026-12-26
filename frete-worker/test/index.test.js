@@ -57,8 +57,11 @@ test("normaliza e ordena opções válidas", () => {
   ]);
 
   assert.deepEqual(
-    opcoes.map((opcao) => opcao.nome),
-    ["Correios · PAC", "Correios · SEDEX"],
+    opcoes.map((opcao) => [opcao.transportadora, opcao.servico, opcao.prazoMinimoDias, opcao.prazoMaximoDias]),
+    [
+      ["Correios", "PAC", 5, 5],
+      ["Correios", "SEDEX", 2, 3],
+    ],
   );
 });
 
