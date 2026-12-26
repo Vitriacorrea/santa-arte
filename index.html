@@ -631,6 +631,7 @@
         <summary>Envio e prazos</summary>
         <div class="pol-body">
           <p>Como faço tudo sob encomenda, a produção leva <b>até 14 dias corridos</b>, dependendo da peça. Esse prazo é só da produção e <b>não conta o prazo de envio</b>, que começa depois que a peça fica pronta e é calculado à parte, conforme o seu CEP. Te passo o prazo certinho no fechamento, antes de você pagar qualquer coisa; a embalagem já tá incluída.</p>
+          <p>Na <b>Grande Florianópolis</b>, também dá pra pedir <b>entrega local</b> por motoboy ou carro, conforme a peça. O valor é confirmado no fechamento, antes do pagamento, conforme o bairro e o veículo mais seguro pro transporte.</p>
           <p>Quando ficar pronto eu te aviso — e mando o código de rastreio, quando tiver.</p>
         </div>
       </details>
@@ -714,10 +715,12 @@
     <div class="total-row"><span>Total das peças</span><span class="price" id="total">R$ 0,00</span></div>
     <fieldset class="pagamento-field">
       <legend>Como quer receber?</legend>
-      <div class="pagamento-opcoes">
-        <label class="pagamento-opcao"><input type="radio" name="recebimento" value="entrega" checked /> Entrega</label>
+      <div class="pagamento-opcoes tres">
+        <label class="pagamento-opcao"><input type="radio" name="recebimento" value="entrega" checked /> Envio</label>
+        <label class="pagamento-opcao"><input type="radio" name="recebimento" value="local" /> Entrega local</label>
         <label class="pagamento-opcao"><input type="radio" name="recebimento" value="retirada" /> Retirada em São José</label>
       </div>
+      <small id="localNota" style="display:none">Entrega local na Grande Florianópolis, por motoboy ou carro conforme a peça. O valor é confirmado no fechamento, antes do pagamento.</small>
       <small id="retiradaNota" style="display:none">Retirada combinada em São José. O local e o horário são combinados na conversa, depois que a peça fica pronta.</small>
     </fieldset>
     <div class="cep-field" id="entregaCampos">
@@ -729,6 +732,11 @@
       <small>Escolha uma opção de envio ou envie o CEP na mensagem pra confirmar.</small>
       <p class="frete-status" id="freteStatus" role="status"></p>
       <div class="frete-opcoes" id="freteOpcoes"></div>
+    </div>
+    <div class="cep-field oculto" id="localCampos">
+      <label for="bairroCidadePedido">Bairro e cidade pra entrega local</label>
+      <input id="bairroCidadePedido" type="text" autocomplete="address-level2" maxlength="80" placeholder="Ex.: Centro, Florianópolis" />
+      <small>Informe o bairro e a cidade. O endereço completo é combinado na conversa.</small>
     </div>
     <div class="resumo-frete" id="resumoFrete">
       <div><span>Peças</span><span id="resumoPecas">R$ 0,00</span></div>
@@ -998,6 +1006,7 @@ var sacola=[]; /* {id, escolha, qtd} */
 var cepPedido="";
 var pagamentoPedido="pix";
 var recebimentoPedido="entrega";
+var bairroCidadePedido="";
 var freteOpcoes=[];
 var freteEscolhido=null;
 var freteAssinatura="";
@@ -1012,10 +1021,11 @@ try{
   }
   if(typeof sacolaSalva.cep==="string") cepPedido=sacolaSalva.cep.replace(/\D/g,"").slice(0,8);
   if(["pix","credito"].includes(sacolaSalva.pagamento)) pagamentoPedido=sacolaSalva.pagamento;
-  if(sacolaSalva.recebimento==="retirada" || sacolaSalva.recebimento==="entrega") recebimentoPedido=sacolaSalva.recebimento;
+  if(["entrega","local","retirada"].includes(sacolaSalva.recebimento)) recebimentoPedido=sacolaSalva.recebimento;
+  if(typeof sacolaSalva.bairroCidade==="string") bairroCidadePedido=sacolaSalva.bairroCidade.slice(0,80);
 }catch(e){}
 function salvarSacola(){
-  try{ localStorage.setItem(SACOLA_KEY,JSON.stringify({itens:sacola,cep:cepPedido,pagamento:pagamentoPedido,recebimento:recebimentoPedido})); }catch(e){}
+  try{ localStorage.setItem(SACOLA_KEY,JSON.stringify({itens:sacola,cep:cepPedido,pagamento:pagamentoPedido,recebimento:recebimentoPedido,bairroCidade:bairroCidadePedido})); }catch(e){}
 }
 function cepFormatado(){
   return cepPedido.length===8 ? cepPedido.slice(0,5)+"-"+cepPedido.slice(5) : cepPedido;
@@ -1057,6 +1067,15 @@ function limparFrete(mensagem){
 }
 function atualizarResumoFrete(totalPecas){
   var resumo=document.getElementById("resumoFrete");
+  if(recebimentoPedido==="local"){
+    document.getElementById("resumoPecas").textContent=brl(totalPecas);
+    document.getElementById("resumoFreteRotulo").textContent="Entrega local";
+    document.getElementById("resumoValorFrete").textContent="a confirmar";
+    document.getElementById("resumoTotalRotulo").textContent="Total das peças";
+    document.getElementById("resumoTotal").textContent=brl(totalPecas);
+    resumo.classList.add("open");
+    return;
+  }
   if(recebimentoPedido==="retirada"){
     document.getElementById("resumoPecas").textContent=brl(totalPecas);
     document.getElementById("resumoFreteRotulo").textContent="Retirada em São José";
@@ -1076,7 +1095,10 @@ function atualizarResumoFrete(totalPecas){
 }
 function atualizarRecebimento(){
   var retirada=recebimentoPedido==="retirada";
-  document.getElementById("entregaCampos").classList.toggle("oculto",retirada);
+  var local=recebimentoPedido==="local";
+  document.getElementById("entregaCampos").classList.toggle("oculto",retirada || local);
+  document.getElementById("localCampos").classList.toggle("oculto",!local);
+  document.getElementById("localNota").style.display=local ? "block" : "none";
   document.getElementById("retiradaNota").style.display=retirada ? "block" : "none";
   document.querySelectorAll('input[name="recebimento"]').forEach(function(opcao){ opcao.checked=opcao.value===recebimentoPedido; });
   document.querySelectorAll('input[name="pagamento"]').forEach(function(opcao){ opcao.checked=opcao.value===pagamentoPedido; });
@@ -1128,7 +1150,11 @@ function textoPedido(){
     linhas.push("• "+it.qtd+"x "+p.nome+" ("+it.escolha+") — "+brl(p.preco*it.qtd));
   });
   linhas.push("", "Total das peças: "+brl(total));
-  if(recebimentoPedido==="retirada"){
+  if(recebimentoPedido==="local"){
+    linhas.push("Recebimento: Entrega local na Grande Florianópolis (motoboy ou carro, conforme a peça)");
+    linhas.push("Bairro e cidade: "+(bairroCidadePedido || "a informar"));
+    linhas.push("Consegue confirmar o valor da entrega local?");
+  }else if(recebimentoPedido==="retirada"){
     linhas.push("Recebimento: Retirada combinada em São José (local e horário a combinar)");
     linhas.push("Total: "+brl(total));
   }else if(freteEscolhido && freteAssinatura===assinaturaSacola()){
@@ -1148,6 +1174,12 @@ cepInput.value=cepFormatado();
 cepInput.addEventListener("input",function(){
   cepPedido=cepInput.value.replace(/\D/g,"").slice(0,8);
   cepInput.value=cepFormatado();
+  renderBag();
+});
+var bairroCidadeInput=document.getElementById("bairroCidadePedido");
+bairroCidadeInput.value=bairroCidadePedido;
+bairroCidadeInput.addEventListener("input",function(){
+  bairroCidadePedido=bairroCidadeInput.value.slice(0,80);
   renderBag();
 });
 document.querySelectorAll('input[name="pagamento"]').forEach(function(opcao){
