@@ -330,12 +330,12 @@
   .cep-row .btn{width:auto;padding-inline:18px;justify-content:center}
   .frete-status{font-size:14px;color:var(--ink2);font-weight:300;margin:10px 0 0}
   .frete-opcoes{display:flex;flex-direction:column;gap:10px;margin-top:12px}
-  .frete-opcao{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
-    border-radius:14px;padding:12px 14px;cursor:pointer}
-  .frete-opcao input{margin-top:4px;accent-color:var(--accent2)}
+  .frete-opcao{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer}
+  .frete-opcao input{margin:0;accent-color:var(--accent2)}
   .frete-opcao b{display:block}
   .frete-opcao span{color:var(--ink2);font-size:14px;font-weight:300}
-  .frete-opcao strong{margin-left:auto;white-space:nowrap}
+  .frete-opcao strong{white-space:nowrap}
   .resumo-frete{display:none;border-top:1px solid var(--line);padding-top:12px;margin:0 0 14px}
   .resumo-frete.open{display:block}
   .resumo-frete div{display:flex;justify-content:space-between;gap:16px;margin:4px 0}
@@ -1102,9 +1102,28 @@ function normalizarFrete(opcao){
     ? empresa+" · "+servico
     : servico;
   opcao.preco=Number(opcao.preco ?? opcao.price ?? opcao.valor ?? opcao.total);
-  opcao.prazo=Number(opcao.prazo ?? opcao.delivery_time ?? opcao.prazoDias ?? opcao.dias) || null;
-  opcao.prazoMinimo=Number(opcao.prazoMinimo ?? opcao.delivery_range?.min ?? opcao.prazo_minimo) || null;
-  opcao.prazoMaximo=Number(opcao.prazoMaximo ?? opcao.delivery_range?.max ?? opcao.prazo_maximo) || null;
+  var prazoBruto=opcao.prazo ?? opcao.delivery_time ?? opcao.deliveryTime ?? opcao.prazoDias ??
+    opcao.prazo_dias ?? opcao.dias ?? opcao.delivery_days ?? opcao.prazoEntrega ??
+    opcao.prazo_entrega ?? opcao.tempoEntrega ?? opcao.tempo_entrega ?? opcao.estimativa ??
+    opcao.prazoEstimado ?? opcao.prazo_estimado ?? opcao.transit_time ?? opcao.shipping_time;
+  if(prazoBruto && typeof prazoBruto==="object"){
+    opcao.prazoMinimo=Number(prazoBruto.min ?? prazoBruto.minimo ?? prazoBruto.minimum) || null;
+    opcao.prazoMaximo=Number(prazoBruto.max ?? prazoBruto.maximo ?? prazoBruto.maximum) || null;
+    prazoBruto=prazoBruto.dias ?? prazoBruto.days ?? prazoBruto.valor ?? prazoBruto.value;
+  }
+  if(typeof prazoBruto==="string"){
+    var numerosPrazo=prazoBruto.match(/\d+/g);
+    if(numerosPrazo && numerosPrazo.length>1){
+      opcao.prazoMinimo=Number(numerosPrazo[0]) || null;
+      opcao.prazoMaximo=Number(numerosPrazo[1]) || null;
+    }
+    prazoBruto=numerosPrazo ? numerosPrazo[numerosPrazo.length-1] : null;
+  }
+  opcao.prazo=Number(prazoBruto) || null;
+  opcao.prazoMinimo=Number(opcao.prazoMinimo ?? opcao.delivery_range?.min ?? opcao.deliveryRange?.min ??
+    opcao.prazo_minimo ?? opcao.prazoMin ?? opcao.min_days ?? opcao.diasMinimos) || null;
+  opcao.prazoMaximo=Number(opcao.prazoMaximo ?? opcao.delivery_range?.max ?? opcao.deliveryRange?.max ??
+    opcao.prazo_maximo ?? opcao.prazoMax ?? opcao.max_days ?? opcao.diasMaximos) || null;
   return opcao;
 }
 function prazoFrete(opcao){
