@@ -17,7 +17,7 @@ Variáveis comuns:
 
 - `CATALOGO_URL`: endereço público de `produtos.json`.
 - `SUPERFRETE_AMBIENTE`: `producao` ou `sandbox`.
-- `PERMITIR_MEDIDAS_PROVISORIAS`: manter `false` em produção. Com `false`, produtos marcados como provisórios no admin não geram cotação pública.
+- `PERMITIR_MEDIDAS_PROVISORIAS`: em 26/12/2026 ficou `true` por decisão da Vi, porque os pesos embalados ainda são estimados. Depois de pesar as peças embaladas e atualizar o admin, trocar para `false` e desmarcar “medidas provisórias” nos produtos conferidos.
 - `CEP_ORIGEM`: CEP de postagem, configurado no painel da Cloudflare.
 
 Secret:
@@ -42,3 +42,17 @@ npm test
 ```
 
 Os testes cobrem montagem da cotação, conversão de gramas para quilos, valor segurado, normalização das opções e bloqueio de origem não permitida.
+
+
+## Atualização dos produtos
+
+Preço, foto, cor, peso embalado e dimensões da caixa são atualizados no admin da loja. O admin publica `produtos.json` no GitHub e o Worker lê esse catálogo a cada cotação. Não é necessário alterar o Worker para atualizar produtos.
+
+## Contas e acessos
+
+- GitHub: repositório `Vitriacorrea/santa-arte`, com site, admin, catálogo, fotos e código do Worker.
+- Cloudflare: Worker `santa-arte-frete`, variáveis de produção e secret `SUPERFRETE_TOKEN`.
+- SuperFrete: integração API, endereço de postagem e transportadoras ativas.
+- Notion: links da loja e do admin, produtos, tarefas e operação da Santa Arte.
+
+Tokens e senhas não ficam no GitHub nem no Notion.
