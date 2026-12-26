@@ -84,7 +84,9 @@
     "tamanho": "15 × 17,8 × 14,6 cm",
     "material": "Impressão 3D",
     "fotos": [
-      "fotos/expositor-1.jpg"
+      "fotos/expositor-1.jpg",
+      "fotos/expositor-2.jpg",
+      "fotos/expositor-3.jpg"
     ]
   },
   {
@@ -108,7 +110,8 @@
       }
     ],
     "fotos": [
-      "fotos/organizador-1.jpg"
+      "fotos/organizador-1.jpg",
+      "fotos/organizador-2.jpg"
     ]
   },
   {
