@@ -1095,6 +1095,18 @@ cepInput.addEventListener("input",function(){
   cepInput.value=cepFormatado();
   renderBag();
 });
+function normalizarFrete(opcao){
+  var empresa=opcao.empresa||opcao.transportadora||opcao.company?.name||opcao.company||"";
+  var servico=opcao.nome||opcao.servico||opcao.name||opcao.service||"Envio";
+  opcao.nome=empresa && !String(servico).toLowerCase().includes(String(empresa).toLowerCase())
+    ? empresa+" · "+servico
+    : servico;
+  opcao.preco=Number(opcao.preco ?? opcao.price ?? opcao.valor ?? opcao.total);
+  opcao.prazo=Number(opcao.prazo ?? opcao.delivery_time ?? opcao.prazoDias ?? opcao.dias) || null;
+  opcao.prazoMinimo=Number(opcao.prazoMinimo ?? opcao.delivery_range?.min ?? opcao.prazo_minimo) || null;
+  opcao.prazoMaximo=Number(opcao.prazoMaximo ?? opcao.delivery_range?.max ?? opcao.prazo_maximo) || null;
+  return opcao;
+}
 function prazoFrete(opcao){
   var min=Number(opcao.prazoMinimo), max=Number(opcao.prazoMaximo);
   if(min && max && min!==max) return min+" a "+max+" dias úteis após a postagem";
@@ -1142,7 +1154,7 @@ document.getElementById("calcularFrete").addEventListener("click",function(){
       return dados;
     });
   }).then(function(dados){
-    freteOpcoes=Array.isArray(dados.opcoes)?dados.opcoes:[];
+    freteOpcoes=Array.isArray(dados.opcoes)?dados.opcoes.map(normalizarFrete).filter(function(opcao){return Number.isFinite(opcao.preco); }):[];
     freteEscolhido=null;
     freteAssinatura=assinaturaSacola();
     if(!freteOpcoes.length){
