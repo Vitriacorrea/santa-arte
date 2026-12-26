@@ -1,39 +1,50 @@
 # Santa Arte
 
-Santa Arte — projeto criativo de arte, cultura e expressão visual.
+Ateliê catarinense de peças artesanais em gesso e impressão 3D — objetos decorativos, religiosos e personalizados, feitos com calma, cuidado e acabamento à mão.
 
-## Sobre o projeto
+## Sobre o ateliê
 
-O **Santa Arte** é um repositório dedicado à criação, organização e compartilhamento de trabalhos artísticos e culturais. O projeto reúne ideias, referências, estudos e produções visuais em um espaço aberto, pensado para evoluir com novas obras, séries e experimentações.
+A Santa Arte nasceu em Santa Catarina do encontro entre o trabalho manual e a tecnologia. De um lado, o gesso: moldagem, lixamento e pintura peça a peça, no ritmo de quem faz. Do outro, a impressão 3D, que permite criar formas novas, reproduzir detalhes delicados e desenvolver peças sob encomenda.
 
-## Objetivos
+Cada item que sai do ateliê passa pelas nossas mãos mais de uma vez — na modelagem ou impressão, no acabamento, na pintura e na conferência final antes do envio. É esse cuidado que faz cada peça ser única, mesmo quando faz parte de uma série.
 
-- Registrar e organizar produções artísticas e referências visuais.
-- Documentar processos criativos, estudos e experimentações.
-- Compartilhar o trabalho de forma aberta e acessível.
-- Servir como base para futuras séries, exposições e publicações.
+## O que fazemos
 
-## Conteúdo
+- **Peças em gesso** — imagens, objetos decorativos e itens para o lar, moldados e acabados artesanalmente.
+- **Impressão 3D** — peças modeladas e impressas no ateliê, ideais para formas detalhadas e projetos personalizados.
+- **Personalização** — cores, acabamentos e detalhes escolhidos com você, para a peça combinar com o seu espaço ou com quem vai recebê-la de presente.
+- **Encomendas** — projetos especiais sob consulta, do desenho inicial à peça pronta.
 
-Este repositório pode reunir:
+## Catálogo
 
-- Obras e séries artísticas;
-- Estudos, esboços e processos criativos;
-- Referências culturais e visuais;
-- Textos de apresentação e documentação das produções.
+O catálogo completo está na página do projeto, no arquivo [`index.html`](index.html) deste repositório. Lá você encontra as peças disponíveis, fotos, descrições e as opções de cada item.
 
-## Como explorar
+Para ver a página no seu computador, basta baixar o arquivo `index.html` e abri-lo no navegador — não é preciso instalar nada.
 
-Navegue pelos arquivos e pastas deste repositório para conhecer as produções e a documentação do projeto. Novos conteúdos serão adicionados conforme o Santa Arte evoluir.
+## Cores e personalização
 
-## Contribuição
+Muitas peças podem ser feitas na cor que você preferir. No catálogo, cada item mostra as opções de cor e acabamento disponíveis; se você tiver uma tonalidade específica em mente, fale com a gente antes de fechar o pedido que confirmamos a possibilidade.
 
-Sugestões e comentários são bem-vindos. Para contribuir, abra uma *issue* descrevendo a proposta ou envie um *pull request* com as alterações sugeridas.
+Como o acabamento é manual, pequenas variações de tom e textura podem acontecer — fazem parte do caráter artesanal de cada peça.
 
-## Licença
+## Sacola e pedidos
 
-Salvo indicação em contrário nos arquivos do projeto, o conteúdo deste repositório é disponibilizado para consulta e apreciação. Para reutilização das obras, entre em contato com a autora.
+Na página do catálogo, você monta sua sacola com as peças escolhidas, ajusta quantidades e confere o resumo antes de enviar. Ao finalizar, o pedido é encaminhado para o ateliê, que confirma disponibilidade, prazo de produção e forma de entrega ou retirada.
 
-## Autora
+Peças personalizadas e encomendas têm prazo de produção próprio, combinado na confirmação do pedido.
 
-Projeto mantido por [@Vitriacorrea](https://github.com/Vitriacorrea).
+## Cuidados com as peças
+
+- Evite exposição prolongada à umidade e ao sol direto.
+- Limpe com pano seco ou levemente umedecido, sem produtos abrasivos.
+- Peças em gesso são delicadas: manuseie com cuidado e apoie em superfície estável.
+
+## Contato
+
+Quer encomendar, tirar uma dúvida ou pedir um orçamento? Fale com o ateliê pelos canais indicados na página do catálogo ou abra uma conversa por aqui, no GitHub: [@Vitriacorrea](https://github.com/Vitriacorrea).
+
+Respondemos em horário comercial e adoramos ajudar a escolher a peça certa — seja para a sua casa, para um presente ou para uma ocasião especial.
+
+---
+
+Feito à mão em Santa Catarina, com gesso, impressão 3D e muito carinho.
