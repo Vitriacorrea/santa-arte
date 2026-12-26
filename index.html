@@ -664,6 +664,7 @@
     <div class="total-row"><span>Total das peças</span><span class="price" id="total">R$ 0,00</span></div>
     <p class="note">Produção em até 14 dias corridos, sem contar o prazo de envio. O frete é à parte, a gente calcula no fechamento. Envia direto ou copia e cola onde preferir.</p>
     <div class="drawer-actions">
+      <button class="btn btn-ghost" id="continueShopping" type="button">+ Adicionar mais peças</button>
       <a class="btn btn-wa" id="sendWhats" href="https://wa.me/5548999116964" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9.2 8.8c-.9.2-1.6 1-1.5 2 .3 3.4 2.9 6 6.3 6.3 1 .1 1.8-.6 2-1.5l-2.3-.9-1 1.2c-1.6-.7-2.9-2-3.6-3.6l1.2-1-.9-2.3Z" fill="currentColor" stroke="none"/></svg>Enviar pedido no WhatsApp</a>
       <a class="btn btn-ghost" id="sendEmail" href="mailto:santaartesc2025@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Enviar pedido por e-mail</a>
       <div class="drawer-alt">
@@ -921,6 +922,10 @@ function closeBag(){
 }
 document.getElementById("openBag").addEventListener("click",openBag);
 document.getElementById("closeBag").addEventListener("click",closeBag);
+document.getElementById("continueShopping").addEventListener("click",function(){
+  closeBag();
+  document.getElementById("produtos").scrollIntoView({behavior:"smooth"});
+});
 scrim.addEventListener("click",closeBag);
 document.addEventListener("keydown",function(e){ if(e.key==="Escape"){ closeBag(); closeProduct(); } });
 
