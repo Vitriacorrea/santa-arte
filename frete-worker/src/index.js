@@ -91,32 +91,17 @@ export function normalizarOpcoes(dados) {
   if (!Array.isArray(dados)) return [];
 
   return dados
-    .filter((opcao) => opcao && !opcao.has_error && !opcao.error)
-    .map((opcao) => {
-      const preco = Number(opcao.price);
-      if (!Number.isFinite(preco) || preco < 0) return null;
-
-      const empresa = String(opcao.company?.name || "").trim();
-      const servico = String(opcao.name || "Envio").trim();
-      const nome =
-        empresa && !servico.toLowerCase().includes(empresa.toLowerCase())
-          ? `${empresa} · ${servico}`
-          : servico;
-
-      return {
-        id: Number(opcao.id),
-        nome,
-        preco,
-        prazo: Number(opcao.delivery_time) || null,
-        prazoMinimo: Number(opcao.delivery_range?.min) || null,
-        prazoMaximo: Number(opcao.delivery_range?.max) || null,
-        pacote: opcao.packages?.[0] || null,
-      };
-    })
-    .filter(Boolean)
-    .sort((a, b) => a.preco - b.preco || (a.prazoMaximo || 999) - (b.prazoMaximo || 999));
+    .filter((opcao) => opcao && !opcao.has_error && !opcao.error && Number.isFinite(Number(opcao.price)))
+    .map((opcao) => ({
+      servicoId: opcao.id,
+      transportadora: opcao.company?.name || "",
+      servico: opcao.name || "Entrega",
+      preco: Number(opcao.price),
+      prazoMinimoDias: Number(opcao.delivery_range?.min ?? opcao.delivery_time ?? 0),
+      prazoMaximoDias: Number(opcao.delivery_range?.max ?? opcao.delivery_time ?? 0),
+    }))
+    .sort((a, b) => a.preco - b.preco || a.prazoMaximoDias - b.prazoMaximoDias);
 }
-
 async function carregarProdutos(env) {
   const url =
     env.CATALOGO_URL ||
