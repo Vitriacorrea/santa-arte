@@ -325,6 +325,21 @@
     border:1px solid var(--line);border-radius:12px;padding:11px 14px}
   .cep-field input::placeholder{color:var(--ink2)}
   .cep-field small{display:block;color:var(--ink2);font-weight:300;margin-top:5px}
+  .cep-row{display:flex;gap:10px}
+  .cep-row input{flex:1;min-width:0}
+  .cep-row .btn{flex:none;padding-inline:18px}
+  .frete-status{font-size:14px;color:var(--ink2);font-weight:300;margin:10px 0 0}
+  .frete-opcoes{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+  .frete-opcao{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:12px 14px;cursor:pointer}
+  .frete-opcao input{margin-top:4px;accent-color:var(--accent2)}
+  .frete-opcao b{display:block}
+  .frete-opcao span{color:var(--ink2);font-size:14px;font-weight:300}
+  .frete-opcao strong{margin-left:auto;white-space:nowrap}
+  .resumo-frete{display:none;border-top:1px solid var(--line);padding-top:12px;margin:0 0 14px}
+  .resumo-frete.open{display:block}
+  .resumo-frete div{display:flex;justify-content:space-between;gap:16px;margin:4px 0}
+  .resumo-frete .geral{font-weight:700;font-size:18px;margin-top:8px}
   .drawer-foot .btn{width:100%;justify-content:center;font-size:17px}
   .toast{position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     transform:translate(-50%,20px);background:var(--accent2);color:#fff8ec;padding:14px 24px;border-radius:999px;
@@ -689,10 +704,20 @@
     <div class="total-row"><span>Total das peças</span><span class="price" id="total">R$ 0,00</span></div>
     <div class="cep-field">
       <label for="cepPedido">CEP pra calcular o frete</label>
-      <input id="cepPedido" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="88000-000" />
-      <small>Ele já vai preenchido na mensagem do pedido.</small>
+      <div class="cep-row">
+        <input id="cepPedido" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="88000-000" />
+        <button class="btn btn-ghost" id="calcularFrete" type="button">Calcular</button>
+      </div>
+      <small>Escolha uma opção de envio ou envie o CEP na mensagem pra confirmar.</small>
+      <p class="frete-status" id="freteStatus" role="status"></p>
+      <div class="frete-opcoes" id="freteOpcoes"></div>
     </div>
-    <p class="note">Produção em até 14 dias corridos, sem contar o prazo de envio. O frete é à parte, a gente calcula no fechamento. Aceitamos Pix, débito presencial e crédito por link, com os juros do parcelamento por conta da cliente.</p>
+    <div class="resumo-frete" id="resumoFrete">
+      <div><span>Peças</span><span id="resumoPecas">R$ 0,00</span></div>
+      <div><span>Frete escolhido</span><span id="resumoValorFrete">R$ 0,00</span></div>
+      <div class="geral"><span>Total com frete</span><span id="resumoTotal">R$ 0,00</span></div>
+    </div>
+    <p class="note">Produção em até 14 dias corridos, sem contar o prazo de envio. O prazo do frete começa depois que a peça fica pronta. Aceitamos Pix, débito presencial e crédito por link, com os juros do parcelamento por conta da cliente.</p>
     <div class="drawer-actions">
       <button class="btn btn-ghost" id="continueShopping" type="button">+ Adicionar mais peças</button>
       <a class="btn btn-wa" id="sendWhats" href="https://wa.me/5548999116964" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9.2 8.8c-.9.2-1.6 1-1.5 2 .3 3.4 2.9 6 6.3 6.3 1 .1 1.8-.6 2-1.5l-2.3-.9-1 1.2c-1.6-.7-2.9-2-3.6-3.6l1.2-1-.9-2.3Z" fill="currentColor" stroke="none"/></svg>Enviar pedido no WhatsApp</a>
@@ -940,8 +965,14 @@ document.getElementById("qPlus").addEventListener("click",function(){ if(qtd<20)
 
 /* sacola */
 var SACOLA_KEY="santaArteSacolaV1";
+/* Preencher com a URL pública do Worker depois da ativação na Cloudflare.
+   Sem URL, a sacola mantém o fluxo atual: o CEP vai na mensagem. */
+var FRETE_API_URL="https://santa-arte-frete.santa-arte.workers.dev/frete";
 var sacola=[]; /* {id, escolha, qtd} */
 var cepPedido="";
+var freteOpcoes=[];
+var freteEscolhido=null;
+var freteAssinatura="";
 try{
   var sacolaSalva=JSON.parse(localStorage.getItem(SACOLA_KEY) || "{}");
   if(Array.isArray(sacolaSalva.itens)){
@@ -982,8 +1013,29 @@ function imgDaEscolha(p,esc){
   if(p.variantes){ for(var i=0;i<p.variantes.length;i++) if(p.variantes[i].nome===esc) return p.variantes[i].img; }
   return imgPrincipal(p);
 }
+function assinaturaSacola(){
+  return cepPedido+"|"+sacola.map(function(it){ return it.id+":"+it.qtd; }).join(",");
+}
+function limparFrete(mensagem){
+  freteOpcoes=[]; freteEscolhido=null; freteAssinatura="";
+  var box=document.getElementById("freteOpcoes");
+  if(box) box.innerHTML="";
+  var status=document.getElementById("freteStatus");
+  if(status) status.textContent=mensagem||"";
+  var resumo=document.getElementById("resumoFrete");
+  if(resumo) resumo.classList.remove("open");
+}
+function atualizarResumoFrete(totalPecas){
+  var resumo=document.getElementById("resumoFrete");
+  if(!freteEscolhido){ resumo.classList.remove("open"); return; }
+  document.getElementById("resumoPecas").textContent=brl(totalPecas);
+  document.getElementById("resumoValorFrete").textContent=brl(freteEscolhido.preco);
+  document.getElementById("resumoTotal").textContent=brl(totalPecas+freteEscolhido.preco);
+  resumo.classList.add("open");
+}
 function renderBag(){
   if(PRODUTOS.length) sacola=sacola.filter(function(it){ return !!byId(it.id); });
+  if(freteAssinatura && freteAssinatura!==assinaturaSacola()) limparFrete("A sacola ou o CEP mudou. Calcule o frete de novo pra atualizar as opções.");
   salvarSacola();
   var box=document.getElementById("items"); box.innerHTML="";
   var total=0, count=0;
@@ -1010,6 +1062,7 @@ function renderBag(){
   });
   document.getElementById("total").textContent=brl(total);
   document.getElementById("bagCount").textContent=count;
+  atualizarResumoFrete(total);
   var send=document.getElementById("sendWhats");
   send.href = sacola.length
     ? "https://wa.me/"+WHATS+"?text="+encodeURIComponent(textoPedido())
@@ -1025,7 +1078,14 @@ function textoPedido(){
     var p=byId(it.id); if(!p) return; total+=p.preco*it.qtd;
     linhas.push("• "+it.qtd+"x "+p.nome+" ("+it.escolha+") — "+brl(p.preco*it.qtd));
   });
-  linhas.push("", "Total das peças: "+brl(total), "Consegue calcular o frete? Meu CEP é: "+cepFormatado());
+  linhas.push("", "Total das peças: "+brl(total));
+  if(freteEscolhido && freteAssinatura===assinaturaSacola()){
+    linhas.push("Frete escolhido: "+freteEscolhido.nome+" — "+brl(freteEscolhido.preco)+" ("+freteEscolhido.prazoTexto+")");
+    linhas.push("Total com frete: "+brl(total+freteEscolhido.preco));
+    linhas.push("Meu CEP é: "+cepFormatado());
+  }else{
+    linhas.push("Consegue calcular o frete? Meu CEP é: "+cepFormatado());
+  }
   return linhas.join("\n");
 }
 var cepInput=document.getElementById("cepPedido");
@@ -1034,6 +1094,69 @@ cepInput.addEventListener("input",function(){
   cepPedido=cepInput.value.replace(/\D/g,"").slice(0,8);
   cepInput.value=cepFormatado();
   renderBag();
+});
+function prazoFrete(opcao){
+  var min=Number(opcao.prazoMinimo), max=Number(opcao.prazoMaximo);
+  if(min && max && min!==max) return min+" a "+max+" dias úteis após a postagem";
+  var dias=max||min||Number(opcao.prazo);
+  return dias ? dias+(dias===1?" dia útil":" dias úteis")+" após a postagem" : "prazo confirmado no fechamento";
+}
+function mostrarFretes(opcoes){
+  var box=document.getElementById("freteOpcoes");
+  box.innerHTML="";
+  opcoes.forEach(function(opcao,idx){
+    opcao.prazoTexto=prazoFrete(opcao);
+    var label=document.createElement("label");
+    label.className="frete-opcao";
+    label.innerHTML='<input type="radio" name="frete" value="'+idx+'">' +
+      '<span><b>'+esc(opcao.nome)+'</b><span>'+esc(opcao.prazoTexto)+'</span></span>' +
+      '<strong>'+brl(opcao.preco)+'</strong>';
+    label.querySelector("input").addEventListener("change",function(){
+      freteEscolhido=opcao;
+      renderBag();
+    });
+    box.appendChild(label);
+  });
+}
+document.getElementById("calcularFrete").addEventListener("click",function(){
+  var status=document.getElementById("freteStatus");
+  if(!sacola.length){ status.textContent="Escolha uma peça primeiro pra calcular o frete."; return; }
+  if(cepPedido.length!==8){ status.textContent="Digite o CEP completo, com 8 números."; cepInput.focus(); return; }
+  if(!FRETE_API_URL){
+    status.textContent="O cálculo online está sendo ativado. Envie o pedido com o CEP que o frete é confirmado na conversa.";
+    return;
+  }
+  var botao=document.getElementById("calcularFrete");
+  botao.disabled=true; botao.textContent="Calculando...";
+  status.textContent="Consultando as transportadoras...";
+  fetch(FRETE_API_URL,{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+      cepDestino:cepPedido,
+      itens:sacola.map(function(it){ return {id:it.id,qtd:it.qtd}; })
+    })
+  }).then(function(resposta){
+    return resposta.json().then(function(dados){
+      if(!resposta.ok) throw new Error(dados.erro||"Não consegui calcular agora.");
+      return dados;
+    });
+  }).then(function(dados){
+    freteOpcoes=Array.isArray(dados.opcoes)?dados.opcoes:[];
+    freteEscolhido=null;
+    freteAssinatura=assinaturaSacola();
+    if(!freteOpcoes.length){
+      limparFrete("Nenhuma transportadora atendeu esse CEP agora. Envie o pedido que confirmo o frete na conversa.");
+      return;
+    }
+    mostrarFretes(freteOpcoes);
+    status.textContent="Escolha uma opção de envio:";
+    renderBag();
+  }).catch(function(){
+    limparFrete("Não consegui calcular agora. Envie o pedido com o CEP que confirmo o frete na conversa.");
+  }).finally(function(){
+    botao.disabled=false; botao.textContent="Calcular";
+  });
 });
 renderBag();
 
