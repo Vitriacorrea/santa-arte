@@ -52,6 +52,29 @@ function prepararCores(p){
  }
  return p;
 }
+function envioPadrao(){return {pesoGramas:300,comprimentoCm:20,larguraCm:15,alturaCm:8,provisorio:true};}
+function prepararEnvio(p){
+ const e=p.envio&&typeof p.envio==='object'?p.envio:{};
+ const numero=(valor,padrao)=>{const n=parseFloat(String(valor??'').replace(',','.'));return Number.isFinite(n)&&n>0?n:padrao;};
+ p.envio={
+  pesoGramas:Math.round(numero(e.pesoGramas,300)),
+  comprimentoCm:numero(e.comprimentoCm,20),
+  larguraCm:numero(e.larguraCm,15),
+  alturaCm:numero(e.alturaCm,8),
+  provisorio:e.provisorio!==false
+ };
+ return p;
+}
+function secaoEnvio(p,i){
+ prepararEnvio(p);
+ const e=p.envio;
+ const campoEnvio=(key,label)=>`<div><label>${label}</label><input data-i="${i}" data-envio="${key}" type="number" min="1" step="1" value="${escAttr(e[key])}"></div>`;
+ return `<h3>Caixa e peso pra calcular o frete</h3>
+ <div class="row">${campoEnvio('pesoGramas','Peso já embalado (gramas)')}${campoEnvio('comprimentoCm','Comprimento da caixa (cm)')}</div>
+ <div class="row">${campoEnvio('larguraCm','Largura da caixa (cm)')}${campoEnvio('alturaCm','Altura da caixa (cm)')}</div>
+ <label><input data-i="${i}" data-envio="provisorio" type="checkbox" ${e.provisorio?'checked':''} style="width:auto"> Medidas provisórias, ainda vou confirmar</label>
+ <small>Use a caixa fechada, já com proteção. Enquanto estiver provisório, confira antes de ativar o cálculo público.</small>`;
+}
 function status(msg,cls=''){ $('status').textContent=msg; $('status').className=cls; }
 $('token').value=token();
 $('salvarToken').onclick=()=>{localStorage.setItem('santaArteGithubToken',$('token').value.trim());status('Token guardado neste aparelho.','ok');carregar();};
@@ -100,14 +123,21 @@ function render(){
  <div>${campo(p,i,'material','Material')}</div></div>
  ${campo(p,i,'tag','Etiqueta')}
  ${secaoCores(p,i)}
+ ${secaoEnvio(p,i)}
  <label>Descrição</label><textarea data-i="${i}" data-k="desc">${escText(p.desc)}</textarea>
  <label>Foto principal (endereço ou caminho)</label><input data-i="${i}" data-k="fotoUrl" value="${escAttr(p.fotos&&p.fotos[0])}" placeholder="fotos/nome.jpg ou https://...">
  <label>Ou enviar foto nova</label><input type="file" accept="image/*" data-upload="${i}">
  <small>A foto enviada vira arquivo na pasta fotos do repositório ao publicar.</small>
  <div class="row" style="margin-top:14px"><button class="danger" data-remover="${i}">Remover produto</button></div>
  </section>`).join('');
- document.querySelectorAll('[data-i]').forEach(el=>el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>{
+ document.querySelectorAll('[data-i]').forEach(el=>el.addEventListener(el.tagName==='SELECT'||el.type==='checkbox'?'change':'input',()=>{
    const p=produtos[+el.dataset.i],k=el.dataset.k;
+   if(el.dataset.envio){
+     prepararEnvio(p);
+     if(el.dataset.envio==='provisorio')p.envio.provisorio=el.checked;
+     else p.envio[el.dataset.envio]=parseFloat(el.value.replace(',','.'))||0;
+     return;
+   }
    if(k==='fotoUrl'){p.fotos=p.fotos||[];p.fotos[0]=el.value.trim();}
    else if(k==='preco')p.preco=parseFloat(el.value.replace(',','.'))||0;
    else if(k==='modoCor'){
@@ -132,7 +162,7 @@ function render(){
    status('Foto pronta para enviar ao publicar: '+path,'ok');render();
  });
 }
-$('adicionar').onclick=()=>{produtos.push({id:'produto-'+Date.now(),cat:'3d',tag:'Impressão 3D',nome:'Produto novo',preco:0,desc:'',tamanho:'',material:'Impressão 3D',modoCor:'uma',corPadrao:'Marrom',fotos:[]});render();window.scrollTo(0,document.body.scrollHeight);};
+$('adicionar').onclick=()=>{produtos.push({id:'produto-'+Date.now(),cat:'3d',tag:'Impressão 3D',nome:'Produto novo',preco:0,desc:'',tamanho:'',material:'Impressão 3D',modoCor:'uma',corPadrao:'Marrom',envio:envioPadrao(),fotos:[]});render();window.scrollTo(0,document.body.scrollHeight);};
 async function enviarFoto(upload){
  const buf=await upload.file.arrayBuffer();let bin='';new Uint8Array(buf).forEach(b=>bin+=String.fromCharCode(b));
  let oldSha=null;try{oldSha=(await api('/contents/'+upload.path+'?ref='+BRANCH)).sha;}catch(e){}
@@ -142,7 +172,7 @@ $('publicar').onclick=async()=>{
  if(!token()){status('Cole e guarde o token primeiro.','erro');return;}
  try{
   status('Publicando...');
-  produtos.forEach(prepararCores);
+  produtos.forEach(p=>{prepararCores(p);prepararEnvio(p);});
   for(const p of produtos){if(p._upload){await enviarFoto(p._upload);delete p._upload;}}
   if(!sha){try{sha=(await api('/contents/produtos.json?ref='+BRANCH)).sha;}catch(e){}}
   const d=await api('/contents/produtos.json',{method:'PUT',body:JSON.stringify({message:'Atualiza catálogo de produtos',content:textToB64(JSON.stringify(produtos,null,2)+'\n'),branch:BRANCH,...(sha?{sha}:{})})});

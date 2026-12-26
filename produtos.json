@@ -10,6 +10,13 @@
     "material": "Gesso artesanal",
     "corFixa": "Areia",
     "corHex": "#e7d8bd",
+    "envio": {
+      "pesoGramas": 600,
+      "comprimentoCm": 25,
+      "larguraCm": 19,
+      "alturaCm": 6,
+      "provisorio": true
+    },
     "fotos": [
       "fotos/praia-do-sonho-1.jpg"
     ]
@@ -25,6 +32,13 @@
     "material": "Gesso artesanal",
     "corFixa": "Azul marmorizado",
     "corHex": "#7d9db5",
+    "envio": {
+      "pesoGramas": 600,
+      "comprimentoCm": 25,
+      "larguraCm": 19,
+      "alturaCm": 6,
+      "provisorio": true
+    },
     "fotos": [
       "fotos/praia-mole-1.jpg"
     ]
@@ -40,6 +54,13 @@
     "material": "Gesso artesanal",
     "corFixa": "Rosa marmorizado",
     "corHex": "#e3b7b0",
+    "envio": {
+      "pesoGramas": 400,
+      "comprimentoCm": 22,
+      "larguraCm": 14,
+      "alturaCm": 6,
+      "provisorio": true
+    },
     "fotos": [
       "fotos/jurere-1.jpg"
     ]
@@ -55,6 +76,13 @@
     "material": "Gesso artesanal",
     "corFixa": "Amarelo manteiga",
     "corHex": "#eed9a0",
+    "envio": {
+      "pesoGramas": 400,
+      "comprimentoCm": 22,
+      "larguraCm": 14,
+      "alturaCm": 6,
+      "provisorio": true
+    },
     "fotos": [
       "fotos/daniela-1.jpg"
     ]
@@ -70,6 +98,13 @@
     "material": "Gesso artesanal",
     "corFixa": "Marrom",
     "corHex": "#7a4b2a",
+    "envio": {
+      "pesoGramas": 400,
+      "comprimentoCm": 22,
+      "larguraCm": 14,
+      "alturaCm": 6,
+      "provisorio": true
+    },
     "fotos": [
       "fotos/santo-antonio-1.jpg"
     ]
@@ -83,6 +118,13 @@
     "desc": "Expositor de nuvem com três andares, impresso em 3D aqui no ateliê. Seus perfumes param de ficar escondidos atrás um do outro. Você escolhe a cor na hora de pedir.",
     "tamanho": "15 × 17,8 × 14,6 cm",
     "material": "Impressão 3D",
+    "envio": {
+      "pesoGramas": 500,
+      "comprimentoCm": 22,
+      "larguraCm": 19,
+      "alturaCm": 19,
+      "provisorio": true
+    },
     "fotos": [
       "fotos/expositor-1.jpg"
     ]
@@ -107,6 +149,13 @@
         "padrao": "Marrom"
       }
     ],
+    "envio": {
+      "pesoGramas": 700,
+      "comprimentoCm": 21,
+      "larguraCm": 16,
+      "alturaCm": 20,
+      "provisorio": true
+    },
     "fotos": [
       "fotos/organizador-1.jpg"
     ]
@@ -120,6 +169,13 @@
     "desc": "Porta-joias de concha, com tampa que abre e três espacinhos dentro. Pra guardar o que você usa todo dia sem deixar espalhado. Você escolhe a cor — no creme ela fica bem conchinha de verdade.",
     "tamanho": "12 × 12 cm",
     "material": "Impressão 3D",
+    "envio": {
+      "pesoGramas": 300,
+      "comprimentoCm": 16,
+      "larguraCm": 16,
+      "alturaCm": 10,
+      "provisorio": true
+    },
     "fotos": [
       "fotos/concha-1.jpg",
       "fotos/concha-2.jpg",
@@ -135,6 +191,13 @@
     "desc": "Bailarina impressa em 3D, pra enfeitar prateleira, bancada ou mesa de cabeceira. Ela fica bonita de qualquer ângulo — olha as fotos. Na cor que você escolher.",
     "tamanho": "13,5 cm de altura",
     "material": "Impressão 3D",
+    "envio": {
+      "pesoGramas": 300,
+      "comprimentoCm": 18,
+      "larguraCm": 14,
+      "alturaCm": 18,
+      "provisorio": true
+    },
     "fotos": [
       "fotos/bailarina-1.jpg",
       "fotos/bailarina-2.jpg",
@@ -151,6 +214,13 @@
     "desc": "Bandeja oval impressa em 3D, com nome de uma das praias que eu mais gosto da Ilha. Pra anel, brinco e tudo que você tira antes de dormir. Você escolhe a cor.",
     "tamanho": "17 × 11 cm",
     "material": "Impressão 3D",
+    "envio": {
+      "pesoGramas": 250,
+      "comprimentoCm": 21,
+      "larguraCm": 15,
+      "alturaCm": 6,
+      "provisorio": true
+    },
     "fotos": [
       "fotos/campeche-1.jpg"
     ]
@@ -164,6 +234,13 @@
     "desc": "Bandejinha nuvem impressa em 3D, do tamanho certinho pra caber dentro da Campeche. Boa pras miudezas: anel, brinco, gloss. Na cor que você escolher.",
     "tamanho": "14 × 8 cm",
     "material": "Impressão 3D",
+    "envio": {
+      "pesoGramas": 200,
+      "comprimentoCm": 18,
+      "larguraCm": 12,
+      "alturaCm": 6,
+      "provisorio": true
+    },
     "fotos": [
       "fotos/mocambique-1.jpg"
     ]
@@ -188,6 +265,13 @@
         "padrao": "Creme"
       }
     ],
+    "envio": {
+      "pesoGramas": 300,
+      "comprimentoCm": 15,
+      "larguraCm": 15,
+      "alturaCm": 8,
+      "provisorio": true
+    },
     "fotos": [
       "fotos/jogo-1.jpg",
       "fotos/jogo-2.jpg"
