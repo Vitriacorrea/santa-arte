@@ -343,6 +343,9 @@
   .pagamento-field{border:0;padding:0;margin:0 0 14px}
   .pagamento-field legend{font-size:14px;font-weight:500;margin:0 0 6px;padding:0}
   .pagamento-opcoes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .pagamento-opcoes.tres{grid-template-columns:1fr 1fr 1fr}
+  .pagamento-opcao.oculta{display:none}
+  .cep-field.oculto{display:none}
   .pagamento-opcao{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);
     border-radius:12px;padding:11px 12px;cursor:pointer;font-size:15px}
   .pagamento-opcao input{width:auto;height:auto;margin:0;padding:0;accent-color:var(--accent2)}
@@ -709,7 +712,15 @@
   <div class="items" id="items"></div>
   <div class="drawer-foot">
     <div class="total-row"><span>Total das peças</span><span class="price" id="total">R$ 0,00</span></div>
-    <div class="cep-field">
+    <fieldset class="pagamento-field">
+      <legend>Como quer receber?</legend>
+      <div class="pagamento-opcoes">
+        <label class="pagamento-opcao"><input type="radio" name="recebimento" value="entrega" checked /> Entrega</label>
+        <label class="pagamento-opcao"><input type="radio" name="recebimento" value="retirada" /> Retirada em São José</label>
+      </div>
+      <small id="retiradaNota" style="display:none">Retirada combinada em São José. O local e o horário são combinados na conversa, depois que a peça fica pronta.</small>
+    </fieldset>
+    <div class="cep-field" id="entregaCampos">
       <label for="cepPedido">CEP pra calcular o frete</label>
       <div class="cep-row">
         <input id="cepPedido" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="88000-000" />
@@ -721,18 +732,19 @@
     </div>
     <div class="resumo-frete" id="resumoFrete">
       <div><span>Peças</span><span id="resumoPecas">R$ 0,00</span></div>
-      <div><span>Frete escolhido</span><span id="resumoValorFrete">R$ 0,00</span></div>
-      <div class="geral"><span>Total com frete</span><span id="resumoTotal">R$ 0,00</span></div>
+      <div><span id="resumoFreteRotulo">Frete escolhido</span><span id="resumoValorFrete">R$ 0,00</span></div>
+      <div class="geral"><span id="resumoTotalRotulo">Total com frete</span><span id="resumoTotal">R$ 0,00</span></div>
     </div>
     <fieldset class="pagamento-field">
       <legend>Forma de pagamento</legend>
-      <div class="pagamento-opcoes">
+      <div class="pagamento-opcoes tres">
         <label class="pagamento-opcao"><input type="radio" name="pagamento" value="pix" checked /> Pix</label>
         <label class="pagamento-opcao"><input type="radio" name="pagamento" value="credito" /> Crédito por link</label>
+        <label class="pagamento-opcao oculta" id="pagamentoDebito"><input type="radio" name="pagamento" value="debito" /> Débito presencial</label>
       </div>
       <small>No crédito, os juros do parcelamento ficam por conta da cliente. O pagamento é confirmado na conversa, depois do fechamento do pedido.</small>
     </fieldset>
-    <p class="note">Produção em até 14 dias corridos, sem contar o prazo de envio. O prazo do frete começa depois que a peça fica pronta. Débito só presencial, na maquininha.</p>
+    <p class="note">Produção em até 14 dias corridos, sem contar o prazo de envio. O prazo do frete começa depois que a peça fica pronta. Na retirada, também aceitamos débito presencial, na maquininha.</p>
     <div class="drawer-actions">
       <button class="btn btn-ghost" id="continueShopping" type="button">+ Adicionar mais peças</button>
       <a class="btn btn-wa" id="sendWhats" href="https://wa.me/5548999116964" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9.2 8.8c-.9.2-1.6 1-1.5 2 .3 3.4 2.9 6 6.3 6.3 1 .1 1.8-.6 2-1.5l-2.3-.9-1 1.2c-1.6-.7-2.9-2-3.6-3.6l1.2-1-.9-2.3Z" fill="currentColor" stroke="none"/></svg>Enviar pedido no WhatsApp</a>
@@ -986,6 +998,7 @@ var FRETE_API_URL="https://santa-arte-frete.santa-arte.workers.dev/frete";
 var sacola=[]; /* {id, escolha, qtd} */
 var cepPedido="";
 var pagamentoPedido="pix";
+var recebimentoPedido="entrega";
 var freteOpcoes=[];
 var freteEscolhido=null;
 var freteAssinatura="";
@@ -999,10 +1012,12 @@ try{
     });
   }
   if(typeof sacolaSalva.cep==="string") cepPedido=sacolaSalva.cep.replace(/\D/g,"").slice(0,8);
-  if(sacolaSalva.pagamento==="credito" || sacolaSalva.pagamento==="pix") pagamentoPedido=sacolaSalva.pagamento;
+  if(["pix","credito","debito"].includes(sacolaSalva.pagamento)) pagamentoPedido=sacolaSalva.pagamento;
+  if(sacolaSalva.recebimento==="retirada" || sacolaSalva.recebimento==="entrega") recebimentoPedido=sacolaSalva.recebimento;
+  if(recebimentoPedido!=="retirada" && pagamentoPedido==="debito") pagamentoPedido="pix";
 }catch(e){}
 function salvarSacola(){
-  try{ localStorage.setItem(SACOLA_KEY,JSON.stringify({itens:sacola,cep:cepPedido,pagamento:pagamentoPedido})); }catch(e){}
+  try{ localStorage.setItem(SACOLA_KEY,JSON.stringify({itens:sacola,cep:cepPedido,pagamento:pagamentoPedido,recebimento:recebimentoPedido})); }catch(e){}
 }
 function cepFormatado(){
   return cepPedido.length===8 ? cepPedido.slice(0,5)+"-"+cepPedido.slice(5) : cepPedido;
@@ -1044,15 +1059,36 @@ function limparFrete(mensagem){
 }
 function atualizarResumoFrete(totalPecas){
   var resumo=document.getElementById("resumoFrete");
+  if(recebimentoPedido==="retirada"){
+    document.getElementById("resumoPecas").textContent=brl(totalPecas);
+    document.getElementById("resumoFreteRotulo").textContent="Retirada em São José";
+    document.getElementById("resumoValorFrete").textContent=brl(0);
+    document.getElementById("resumoTotalRotulo").textContent="Total";
+    document.getElementById("resumoTotal").textContent=brl(totalPecas);
+    resumo.classList.add("open");
+    return;
+  }
   if(!freteEscolhido){ resumo.classList.remove("open"); return; }
   document.getElementById("resumoPecas").textContent=brl(totalPecas);
+  document.getElementById("resumoFreteRotulo").textContent="Frete escolhido";
   document.getElementById("resumoValorFrete").textContent=brl(freteEscolhido.preco);
+  document.getElementById("resumoTotalRotulo").textContent="Total com frete";
   document.getElementById("resumoTotal").textContent=brl(totalPecas+freteEscolhido.preco);
   resumo.classList.add("open");
+}
+function atualizarRecebimento(){
+  var retirada=recebimentoPedido==="retirada";
+  document.getElementById("entregaCampos").classList.toggle("oculto",retirada);
+  document.getElementById("retiradaNota").style.display=retirada ? "block" : "none";
+  document.getElementById("pagamentoDebito").classList.toggle("oculta",!retirada);
+  if(!retirada && pagamentoPedido==="debito") pagamentoPedido="pix";
+  document.querySelectorAll('input[name="recebimento"]').forEach(function(opcao){ opcao.checked=opcao.value===recebimentoPedido; });
+  document.querySelectorAll('input[name="pagamento"]').forEach(function(opcao){ opcao.checked=opcao.value===pagamentoPedido; });
 }
 function renderBag(){
   if(PRODUTOS.length) sacola=sacola.filter(function(it){ return !!byId(it.id); });
   if(freteAssinatura && freteAssinatura!==assinaturaSacola()) limparFrete("A sacola ou o CEP mudou. Calcule o frete de novo pra atualizar as opções.");
+  atualizarRecebimento();
   salvarSacola();
   var box=document.getElementById("items"); box.innerHTML="";
   var total=0, count=0;
@@ -1096,14 +1132,19 @@ function textoPedido(){
     linhas.push("• "+it.qtd+"x "+p.nome+" ("+it.escolha+") — "+brl(p.preco*it.qtd));
   });
   linhas.push("", "Total das peças: "+brl(total));
-  if(freteEscolhido && freteAssinatura===assinaturaSacola()){
+  if(recebimentoPedido==="retirada"){
+    linhas.push("Recebimento: Retirada combinada em São José (local e horário a combinar)");
+    linhas.push("Total: "+brl(total));
+  }else if(freteEscolhido && freteAssinatura===assinaturaSacola()){
+    linhas.push("Recebimento: Entrega");
     linhas.push("Frete escolhido: "+freteEscolhido.nome+" — "+brl(freteEscolhido.preco)+" ("+freteEscolhido.prazoTexto+")");
     linhas.push("Total com frete: "+brl(total+freteEscolhido.preco));
     linhas.push("Meu CEP é: "+cepFormatado());
   }else{
+    linhas.push("Recebimento: Entrega");
     linhas.push("Consegue calcular o frete? Meu CEP é: "+cepFormatado());
   }
-  linhas.push("Forma de pagamento: "+(pagamentoPedido==="credito" ? "Crédito por link" : "Pix"));
+  linhas.push("Forma de pagamento: "+(pagamentoPedido==="credito" ? "Crédito por link" : pagamentoPedido==="debito" ? "Débito presencial" : "Pix"));
   return linhas.join("\n");
 }
 var cepInput=document.getElementById("cepPedido");
@@ -1117,6 +1158,13 @@ document.querySelectorAll('input[name="pagamento"]').forEach(function(opcao){
   opcao.checked=opcao.value===pagamentoPedido;
   opcao.addEventListener("change",function(){
     pagamentoPedido=opcao.value;
+    renderBag();
+  });
+});
+document.querySelectorAll('input[name="recebimento"]').forEach(function(opcao){
+  opcao.checked=opcao.value===recebimentoPedido;
+  opcao.addEventListener("change",function(){
+    recebimentoPedido=opcao.value;
     renderBag();
   });
 });
