@@ -716,8 +716,10 @@ var CORES_3D = [
    desc:"Azul bem clarinho, quase branco. Fresquinho igual brisa."}
 ];
 /* Padrão de todos os produtos: nome, preço, descrição (o que é · para que serve ·
-   cor/produção), tamanho, material e cor — corFixa+corHex no gesso,
-   cores à escolha (CORES_3D) na impressão 3D. */
+   cor/produção), tamanho, material e modoCor por produto:
+   "fixa" usa corFixa+corHex; "uma" usa corPadrao; "duas" usa partesCor
+   com nome e cor padrão de cada parte. Sem modoCor, corFixa indica "fixa"
+   e os demais produtos usam "uma", para manter catálogos antigos válidos. */
 var PRODUTOS = [];
 fetch("produtos.json", {cache:"no-store"}).then(function(r){return r.json();}).then(function(d){ PRODUTOS = Array.isArray(d) ? d : (d.produtos || []); renderGrid("todos"); }).catch(function(){ var g=document.getElementById("grid"); if(g) g.innerHTML="<p>Não foi possível carregar o catálogo agora.</p>"; });
 
@@ -732,9 +734,29 @@ var EMAIL = "santaartesc2025@gmail.com";
 function imgPrincipal(p){ return p.variantes ? p.variantes[0].img : p.fotos[0]; }
 function byId(id){ for(var i=0;i<PRODUTOS.length;i++) if(PRODUTOS[i].id===id) return PRODUTOS[i]; }
 
+function modoCor(p){
+  if(p.modoCor==="fixa" || p.modoCor==="uma" || p.modoCor==="duas") return p.modoCor;
+  return p.corFixa ? "fixa" : "uma";
+}
+function corValida(nome){
+  for(var i=0;i<CORES_3D.length;i++) if(CORES_3D[i].nome===nome) return nome;
+  return "Marrom";
+}
+function partesCor(p){
+  var partes=Array.isArray(p.partesCor) ? p.partesCor : [];
+  return [0,1].map(function(i){
+    var parte=partes[i] || {};
+    return {
+      nome: parte.nome || (i===0 ? "Cor principal" : "Cor do contraste"),
+      padrao: corValida(parte.padrao)
+    };
+  });
+}
 function corResumo(p){
-  return p.corFixa ? "Cor: "+p.corFixa
-                    : ""+CORES_3D.length+" cores pra escolher";
+  var modo=modoCor(p);
+  if(modo==="fixa") return "Cor: "+(p.corFixa || "Fixa");
+  if(modo==="duas") return "2 cores pra escolher";
+  return ""+CORES_3D.length+" cores pra escolher";
 }
 var grid = document.getElementById("grid");
 function renderGrid(filtro){
@@ -773,6 +795,47 @@ document.querySelectorAll(".chip").forEach(function(ch){
   });
 });
 
+function mostrarFotos(p,thumbs,mainImg){
+  mainImg.src=p.fotos[0]; mainImg.alt=p.nome;
+  if(p.fotos.length>1){
+    p.fotos.forEach(function(f,i){
+      var b=document.createElement("button"); b.type="button";
+      b.setAttribute("aria-pressed", i===0 ? "true" : "false");
+      b.setAttribute("aria-label","Foto "+(i+1)+" de "+p.nome);
+      b.innerHTML='<img src="'+esc(f)+'" alt="" decoding="async" />';
+      b.addEventListener("click",function(){
+        mainImg.src=f;
+        thumbs.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+        b.setAttribute("aria-pressed","true");
+      });
+      thumbs.appendChild(b);
+    });
+  }
+}
+function criarSeletorCor(rotulo,inicial,aoEscolher){
+  var selecionada=corValida(inicial);
+  var bloco=document.createElement("div");
+  var label=document.createElement("div"); label.className="opt-label";
+  label.innerHTML=esc(rotulo)+' · <span style="text-transform:none;letter-spacing:0">'+esc(selecionada)+'</span>';
+  var nomeSelecionado=label.querySelector("span");
+  var sw=document.createElement("div"); sw.className="swatches";
+  CORES_3D.forEach(function(c){
+    var b=document.createElement("button"); b.type="button"; b.className="sw";
+    b.style.background=corSegura(c.hex); b.title=c.nome;
+    b.setAttribute("aria-label",rotulo+": "+c.nome);
+    b.setAttribute("aria-pressed", c.nome===selecionada ? "true" : "false");
+    b.addEventListener("click",function(){
+      selecionada=c.nome; nomeSelecionado.textContent=c.nome;
+      sw.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      b.setAttribute("aria-pressed","true");
+      aoEscolher(selecionada);
+    });
+    sw.appendChild(b);
+  });
+  bloco.appendChild(label); bloco.appendChild(sw);
+  return bloco;
+}
+
 /* modal */
 var overlay=document.getElementById("overlay"), atual=null, escolha=null, qtd=1;
 function openProduct(p){
@@ -786,14 +849,27 @@ function openProduct(p){
   var opts=document.getElementById("mOptions"); opts.innerHTML="";
   var mainImg=document.getElementById("mImg");
 
-  if(p.corFixa){
-    escolha=p.corFixa;
+  if(modoCor(p)==="fixa"){
+    escolha=p.corFixa || "Fixa";
     mainImg.src=p.fotos[0]; mainImg.alt=p.nome+" — "+escolha;
     var labelFixa=document.createElement("div"); labelFixa.className="opt-label";
     labelFixa.innerHTML='Cor · <span style="text-transform:none;letter-spacing:0">'+esc(escolha)+'</span>';
     var swFixa=document.createElement("div"); swFixa.className="swatches";
     swFixa.innerHTML='<span class="sw" role="img" aria-label="Cor '+esc(escolha)+'" aria-pressed="true" style="background:'+corSegura(p.corHex)+'"></span>';
     opts.appendChild(labelFixa); opts.appendChild(swFixa);
+  } else if(modoCor(p)==="duas"){
+    mostrarFotos(p,thumbs,mainImg);
+    var partes=partesCor(p);
+    var coresEscolhidas=partes.map(function(parte){ return parte.padrao; });
+    var atualizarEscolha=function(){
+      escolha=partes.map(function(parte,i){ return parte.nome+": "+coresEscolhidas[i]; }).join(" · ");
+    };
+    atualizarEscolha();
+    partes.forEach(function(parte,i){
+      opts.appendChild(criarSeletorCor(parte.nome,parte.padrao,function(cor){
+        coresEscolhidas[i]=cor; atualizarEscolha();
+      }));
+    });
   } else if(p.variantes){
     escolha=p.variantes[0].nome;
     mainImg.src=p.variantes[0].img; mainImg.alt=p.nome+" — "+escolha;
@@ -811,37 +887,11 @@ function openProduct(p){
     });
     opts.appendChild(label); opts.appendChild(row);
   } else {
-    escolha="Marrom"; /* cor das fotos das peças */
-    mainImg.src=p.fotos[0]; mainImg.alt=p.nome;
-    if(p.fotos.length>1){
-      p.fotos.forEach(function(f,i){
-        var b=document.createElement("button"); b.type="button";
-        b.setAttribute("aria-pressed", i===0 ? "true" : "false");
-        b.setAttribute("aria-label","Foto "+(i+1)+" de "+p.nome);
-        b.innerHTML='<img src="'+esc(f)+'" alt="" decoding="async" />';
-        b.addEventListener("click",function(){
-          mainImg.src=f;
-          thumbs.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
-          b.setAttribute("aria-pressed","true");
-        });
-        thumbs.appendChild(b);
-      });
-    }
-    var label2=document.createElement("div"); label2.className="opt-label";
-    label2.innerHTML='Cor sob encomenda · <span id="corNome" style="text-transform:none;letter-spacing:0">'+esc(escolha)+'</span>';
-    var sw=document.createElement("div"); sw.className="swatches";
-    CORES_3D.forEach(function(c){
-      var b=document.createElement("button"); b.type="button"; b.className="sw";
-      b.style.background=corSegura(c.hex); b.title=c.nome; b.setAttribute("aria-label","Cor "+c.nome);
-      b.setAttribute("aria-pressed", c.nome===escolha ? "true" : "false");
-      b.addEventListener("click",function(){
-        escolha=c.nome; document.getElementById("corNome").textContent=c.nome;
-        sw.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
-        b.setAttribute("aria-pressed","true");
-      });
-      sw.appendChild(b);
-    });
-    opts.appendChild(label2); opts.appendChild(sw);
+    escolha=corValida(p.corPadrao);
+    mostrarFotos(p,thumbs,mainImg);
+    opts.appendChild(criarSeletorCor("Cor sob encomenda",escolha,function(cor){
+      escolha=cor;
+    }));
   }
   overlay.classList.add("open");
   document.body.style.overflow="hidden";
@@ -889,7 +939,7 @@ function renderBag(){
     var el=document.createElement("div"); el.className="item";
     el.innerHTML='<img src="'+esc(imgDaEscolha(p,it.escolha))+'" alt="'+esc(p.nome)+'" decoding="async" />' +
       '<div style="flex:1"><h4>'+esc(p.nome)+'</h4>' +
-      '<div class="sub">Cor: '+esc(it.escolha)+' · '+brl(p.preco)+'</div>' +
+      '<div class="sub">'+(modoCor(p)==="duas" ? "Cores: " : "Cor: ")+esc(it.escolha)+' · '+brl(p.preco)+'</div>' +
       '<div class="row"><div class="qty">' +
         '<button type="button" data-a="minus" aria-label="Diminuir">−</button><b>'+it.qtd+'</b>' +
         '<button type="button" data-a="plus" aria-label="Aumentar">+</button></div>' +

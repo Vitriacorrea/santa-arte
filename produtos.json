@@ -93,9 +93,20 @@
     "tag": "Impressão 3D",
     "nome": "Organizador Modular",
     "preco": 89.9,
-    "desc": "Três módulos que empilham, mais o potinho de pincéis que encaixa em cima. Você monta do jeito que funciona na sua rotina, não do meu. Impresso sob encomenda, na cor que você escolher.",
+    "desc": "Três módulos que empilham, mais o potinho de pincéis que encaixa em cima. Você monta do jeito que funciona na sua rotina, não do meu. Impresso sob encomenda, nas duas cores que você escolher: cor principal e cor do contraste.",
     "tamanho": "17 × 11,5 cm (módulos de 3,8 cm)",
     "material": "Impressão 3D",
+    "modoCor": "duas",
+    "partesCor": [
+      {
+        "nome": "Cor principal",
+        "padrao": "Off white"
+      },
+      {
+        "nome": "Cor do contraste",
+        "padrao": "Marrom"
+      }
+    ],
     "fotos": [
       "fotos/organizador-1.jpg"
     ]
@@ -163,9 +174,20 @@
     "tag": "Impressão 3D",
     "nome": "Jogo da Velha de Viagem",
     "preco": 44.9,
-    "desc": "Jogo da velha pequenininho, com caixinha e tampa pra levar na bolsa. Pra fila, viagem e café sem ficar no celular. Você escolhe a cor.",
+    "desc": "Jogo da velha pequenininho, com caixinha e tampa pra levar na bolsa. Pra fila, viagem e café sem ficar no celular. Você escolhe a cor da caixa e a cor das peças X e O.",
     "tamanho": "10,5 cm",
     "material": "Impressão 3D",
+    "modoCor": "duas",
+    "partesCor": [
+      {
+        "nome": "Caixa",
+        "padrao": "Marrom"
+      },
+      {
+        "nome": "Peças X e O",
+        "padrao": "Creme"
+      }
+    ],
     "fotos": [
       "fotos/jogo-1.jpg",
       "fotos/jogo-2.jpg"

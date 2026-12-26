@@ -28,6 +28,30 @@ const OWNER='Vitriacorrea', REPO='santa-arte', BRANCH='main';
 let produtos=[], sha=null;
 const $=id=>document.getElementById(id);
 const token=()=>localStorage.getItem('santaArteGithubToken')||'';
+const CORES=['Areia','Creme','Areia branca','Off white','Marrom','Terracota','Mocha','Caramelo','Verde sálvia','Azul mar','Rosa antigo','Amarelo manteiga','Coral','Lavanda','Turquesa','Verde musgo','Azul gelo'];
+const escAttr=v=>String(v??'').replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const escText=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const modoCor=p=>['fixa','uma','duas'].includes(p.modoCor)?p.modoCor:(p.corFixa?'fixa':'uma');
+const corValida=nome=>CORES.includes(nome)?nome:'Marrom';
+const partesCor=p=>{
+ const partes=Array.isArray(p.partesCor)?p.partesCor:[];
+ return [0,1].map(i=>({nome:partes[i]?.nome||(i===0?'Cor principal':'Cor do contraste'),padrao:corValida(partes[i]?.padrao)}));
+};
+function prepararCores(p){
+ p.modoCor=modoCor(p);
+ if(p.modoCor==='fixa'){
+  p.corFixa=p.corFixa||'Fixa';
+  p.corHex=/^#[0-9a-fA-F]{6}$/.test(p.corHex||'')?p.corHex:'#e7d8bd';
+  delete p.corPadrao; delete p.partesCor;
+ }else if(p.modoCor==='duas'){
+  p.partesCor=partesCor(p);
+  delete p.corFixa; delete p.corHex; delete p.corPadrao;
+ }else{
+  p.corPadrao=corValida(p.corPadrao);
+  delete p.corFixa; delete p.corHex; delete p.partesCor;
+ }
+ return p;
+}
 function status(msg,cls=''){ $('status').textContent=msg; $('status').className=cls; }
 $('token').value=token();
 $('salvarToken').onclick=()=>{localStorage.setItem('santaArteGithubToken',$('token').value.trim());status('Token guardado neste aparelho.','ok');carregar();};
@@ -44,7 +68,28 @@ async function carregar(){
   render();status(produtos.length+' produtos carregados.','ok');
  }catch(e){status('Não consegui carregar: '+e.message,'erro');}
 }
-function campo(p,i,key,label,type='text'){return `<label>${label}</label><input data-i="${i}" data-k="${key}" type="${type}" value="${String(p[key]??'').replaceAll('"','&quot;')}">`;}
+function campo(p,i,key,label,type='text'){return `<label>${label}</label><input data-i="${i}" data-k="${key}" type="${type}" value="${escAttr(p[key])}">`;}
+function opcoesCor(selecionada){return CORES.map(cor=>`<option value="${escAttr(cor)}" ${cor===corValida(selecionada)?'selected':''}>${escText(cor)}</option>`).join('');}
+function campoCor(i,key,label,selecionada){return `<label>${label}</label><select data-i="${i}" data-k="${key}">${opcoesCor(selecionada)}</select>`;}
+function secaoCores(p,i){
+ const modo=modoCor(p);
+ let campos='';
+ if(modo==='fixa'){
+  campos=`<div class="row"><div>${campo(p,i,'corFixa','Nome da cor fixa')}</div><div><label>Amostra da cor</label><input data-i="${i}" data-k="corHex" type="color" value="${escAttr(/^#[0-9a-fA-F]{6}$/.test(p.corHex||'')?p.corHex:'#e7d8bd')}"></div></div>`;
+ }else if(modo==='duas'){
+  const partes=partesCor(p);
+  campos=`<div class="row"><div><label>Nome da parte 1</label><input data-i="${i}" data-k="parte1Nome" value="${escAttr(partes[0].nome)}"></div><div>${campoCor(i,'parte1Padrao','Cor padrão da parte 1',partes[0].padrao)}</div></div>
+  <div class="row"><div><label>Nome da parte 2</label><input data-i="${i}" data-k="parte2Nome" value="${escAttr(partes[1].nome)}"></div><div>${campoCor(i,'parte2Padrao','Cor padrão da parte 2',partes[1].padrao)}</div></div>
+  <small>A cliente escolhe uma cor para cada parte. Isso vale só para este produto.</small>`;
+ }else{
+  campos=`${campoCor(i,'corPadrao','Cor padrão na foto',p.corPadrao)}<small>A cliente escolhe 1 cor entre as 17 cores sob encomenda.</small>`;
+ }
+ return `<label>Como é a cor dessa peça?</label><select data-i="${i}" data-k="modoCor">
+  <option value="fixa" ${modo==='fixa'?'selected':''}>Cor fixa</option>
+  <option value="uma" ${modo==='uma'?'selected':''}>Cliente escolhe 1 cor</option>
+  <option value="duas" ${modo==='duas'?'selected':''}>Cliente escolhe 2 cores</option>
+ </select>${campos}`;
+}
 function render(){
  $('lista').innerHTML=produtos.map((p,i)=>`<section class="card produto">
  ${p.fotos&&p.fotos[0]?`<img src="${p.fotos[0]}" alt="">`:''}
@@ -54,16 +99,27 @@ function render(){
  <div class="row"><div><label>Categoria</label><select data-i="${i}" data-k="cat"><option value="gesso" ${p.cat==='gesso'?'selected':''}>Gesso</option><option value="3d" ${p.cat==='3d'?'selected':''}>Impressão 3D</option></select></div>
  <div>${campo(p,i,'material','Material')}</div></div>
  ${campo(p,i,'tag','Etiqueta')}
- <label>Descrição</label><textarea data-i="${i}" data-k="desc">${p.desc||''}</textarea>
- <label>Foto principal (endereço ou caminho)</label><input data-i="${i}" data-k="fotoUrl" value="${(p.fotos&&p.fotos[0])||''}" placeholder="fotos/nome.jpg ou https://...">
+ ${secaoCores(p,i)}
+ <label>Descrição</label><textarea data-i="${i}" data-k="desc">${escText(p.desc)}</textarea>
+ <label>Foto principal (endereço ou caminho)</label><input data-i="${i}" data-k="fotoUrl" value="${escAttr(p.fotos&&p.fotos[0])}" placeholder="fotos/nome.jpg ou https://...">
  <label>Ou enviar foto nova</label><input type="file" accept="image/*" data-upload="${i}">
  <small>A foto enviada vira arquivo na pasta fotos do repositório ao publicar.</small>
  <div class="row" style="margin-top:14px"><button class="danger" data-remover="${i}">Remover produto</button></div>
  </section>`).join('');
- document.querySelectorAll('[data-i]').forEach(el=>el.addEventListener('input',()=>{
+ document.querySelectorAll('[data-i]').forEach(el=>el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>{
    const p=produtos[+el.dataset.i],k=el.dataset.k;
    if(k==='fotoUrl'){p.fotos=p.fotos||[];p.fotos[0]=el.value.trim();}
    else if(k==='preco')p.preco=parseFloat(el.value.replace(',','.'))||0;
+   else if(k==='modoCor'){
+     p.modoCor=el.value; prepararCores(p);
+     const y=window.scrollY; render(); window.scrollTo(0,y);
+   }
+   else if(k.startsWith('parte')){
+     p.partesCor=partesCor(p);
+     const indice=k.startsWith('parte1')?0:1;
+     if(k.endsWith('Nome'))p.partesCor[indice].nome=el.value;
+     else p.partesCor[indice].padrao=corValida(el.value);
+   }
    else p[k]=el.value;
    if(k==='cat'){p.tag=p.cat==='gesso'?'Gesso artesanal':'Impressão 3D';p.material=p.tag;}
  }));
@@ -76,7 +132,7 @@ function render(){
    status('Foto pronta para enviar ao publicar: '+path,'ok');render();
  });
 }
-$('adicionar').onclick=()=>{produtos.push({id:'produto-'+Date.now(),cat:'3d',tag:'Impressão 3D',nome:'Produto novo',preco:0,desc:'',tamanho:'',material:'Impressão 3D',fotos:[]});render();window.scrollTo(0,document.body.scrollHeight);};
+$('adicionar').onclick=()=>{produtos.push({id:'produto-'+Date.now(),cat:'3d',tag:'Impressão 3D',nome:'Produto novo',preco:0,desc:'',tamanho:'',material:'Impressão 3D',modoCor:'uma',corPadrao:'Marrom',fotos:[]});render();window.scrollTo(0,document.body.scrollHeight);};
 async function enviarFoto(upload){
  const buf=await upload.file.arrayBuffer();let bin='';new Uint8Array(buf).forEach(b=>bin+=String.fromCharCode(b));
  let oldSha=null;try{oldSha=(await api('/contents/'+upload.path+'?ref='+BRANCH)).sha;}catch(e){}
@@ -86,6 +142,7 @@ $('publicar').onclick=async()=>{
  if(!token()){status('Cole e guarde o token primeiro.','erro');return;}
  try{
   status('Publicando...');
+  produtos.forEach(prepararCores);
   for(const p of produtos){if(p._upload){await enviarFoto(p._upload);delete p._upload;}}
   if(!sha){try{sha=(await api('/contents/produtos.json?ref='+BRANCH)).sha;}catch(e){}}
   const d=await api('/contents/produtos.json',{method:'PUT',body:JSON.stringify({message:'Atualiza catálogo de produtos',content:textToB64(JSON.stringify(produtos,null,2)+'\n'),branch:BRANCH,...(sha?{sha}:{})})});
