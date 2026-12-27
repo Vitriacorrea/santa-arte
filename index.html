@@ -318,10 +318,13 @@
   .drawer-foot{position:relative;border-top:2px solid var(--line);padding:30px 24px 44px;background:var(--bg);
     max-height:74dvh;overflow:auto;box-shadow:0 -12px 30px rgba(74,47,24,.08);transition:max-height .28s ease}
   .drawer-foot.dragging{transition:none}
-  .drawer-handle{position:relative;z-index:3;display:flex;justify-content:center;align-items:center;
+  .drawer-handle{position:relative;z-index:3;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;
     width:100%;height:52px;margin:-26px 0 0;padding:0;border:0;background:transparent;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
+  .handle-chevron{width:14px;height:14px;border-right:3px solid var(--accent2);border-bottom:3px solid var(--accent2);transform:rotate(45deg);opacity:.85;transition:transform .28s ease;margin-top:-6px}
+  .drawer-foot.expanded .handle-chevron{transform:rotate(225deg);margin-top:6px}
+  .handle-chevron.up{transform:rotate(225deg);margin:-8px 0 2px}
   .drawer-home-handle{position:absolute;left:50%;bottom:max(6px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);
-    z-index:5;display:flex;justify-content:center;align-items:center;width:200px;height:48px;padding:0;border:0;-webkit-tap-highlight-color:transparent;
+    z-index:5;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;width:200px;height:48px;padding:0;border:0;-webkit-tap-highlight-color:transparent;
     background:var(--bg);border-radius:999px;box-shadow:0 0 0 6px var(--bg);cursor:grab;touch-action:none}
   .drawer-home-handle::before{content:"";width:140px;height:7px;border-radius:999px;background:var(--accent2);opacity:.8;transition:width .2s ease,opacity .2s ease}
   .drawer-home-handle:active{cursor:grabbing}
@@ -732,7 +735,7 @@
   <div class="drawer-head"><h3>Sua sacola</h3><button class="x" id="closeBag" type="button" aria-label="Fechar sacola">✕</button></div>
   <div class="items" id="items"></div>
   <div class="drawer-foot" id="drawerFoot">
-    <button class="drawer-handle" id="drawerHandle" type="button" aria-label="Puxar para ver mais ou menos da sacola"></button>
+    <button class="drawer-handle" id="drawerHandle" type="button" aria-label="Puxar para ver mais ou menos da sacola"><span class="handle-chevron" aria-hidden="true"></span></button>
     <div class="total-row"><span>Total das peças</span><span class="price" id="total">R$ 0,00</span></div>
     <fieldset class="pagamento-field">
       <legend>Como quer receber?</legend>
@@ -783,7 +786,7 @@
       </div>
     </div>
   </div>
-  <button class="drawer-home-handle" id="drawerHomeHandle" type="button" aria-label="Puxar para cima para voltar ao site"></button>
+  <button class="drawer-home-handle" id="drawerHomeHandle" type="button" aria-label="Puxar para cima para fechar a sacola e voltar ao site"><span class="handle-chevron up" aria-hidden="true"></span></button>
 </aside>
 
 <div class="toast" id="toast" role="status"></div>
@@ -1076,7 +1079,7 @@ document.addEventListener("keydown",function(e){ if(e.key==="Escape"){ closeBag(
   var startY=0,startH=0,dragging=false,moved=false;
   function maxH(){ return Math.round(window.innerHeight*.82); }
   function minH(){ return 240; }
-  function setH(h){ foot.style.maxHeight=Math.max(minH(),Math.min(maxH(),h))+"px"; }
+  function setH(h){ var v=Math.max(minH(),Math.min(maxH(),h)); foot.style.maxHeight=v+"px"; foot.classList.toggle("expanded",v>window.innerHeight*.5); }
   handle.addEventListener("pointerdown",function(e){
     dragging=true;moved=false;startY=e.clientY;startH=foot.getBoundingClientRect().height;foot.classList.add("dragging");
     handle.setPointerCapture(e.pointerId); e.preventDefault();
