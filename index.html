@@ -950,7 +950,7 @@ function criarSeletorCor(rotulo,inicial,aoEscolher){
 }
 
 /* modal */
-var overlay=document.getElementById("overlay"), atual=null, escolha=null, qtd=1;
+var overlay=document.getElementById("overlay"), atual=null, escolha=null, qtd=1, voltarParaSacola=false;
 function openProduct(p){
   atual=p; qtd=1; document.getElementById("qVal").textContent="1";
   document.getElementById("mName").textContent=p.nome;
@@ -1013,6 +1013,7 @@ function openProduct(p){
 function closeProduct(){
   if(!overlay.classList.contains("open")) return;
   overlay.classList.remove("open");
+  if(voltarParaSacola){ voltarParaSacola=false; openBag(); return; }
   if(!drawer.classList.contains("open")) document.body.style.overflow="";
 }
 document.getElementById("closeModal").addEventListener("click",closeProduct);
@@ -1070,7 +1071,7 @@ document.getElementById("continueShopping").addEventListener("click",function(){
   document.getElementById("produtos").scrollIntoView({behavior:"smooth"});
 });
 scrim.addEventListener("click",closeBag);
-document.addEventListener("keydown",function(e){ if(e.key==="Escape"){ closeBag(); closeProduct(); } });
+document.addEventListener("keydown",function(e){ if(e.key==="Escape"){ if(overlay.classList.contains("open")) closeProduct(); else closeBag(); } });
 (function(){
   var foot=document.getElementById("drawerFoot"), handle=document.getElementById("drawerHandle");
   if(!foot||!handle) return;
@@ -1202,7 +1203,7 @@ function renderBag(){
     el.querySelector(".rm").addEventListener("click",function(){ sacola.splice(idx,1); renderBag(); });
     el.addEventListener("click",function(e){
       if(e.target.closest("button")) return;
-      closeBag(); openProduct(p);
+      voltarParaSacola=true; closeBag(); openProduct(p);
     });
     box.appendChild(el);
   });
