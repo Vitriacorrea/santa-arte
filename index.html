@@ -305,7 +305,7 @@
   .drawer-head{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}
   .drawer-head h3{font-size:30px}
   .items{flex:1;overflow:auto;padding:16px 24px;display:flex;flex-direction:column;gap:16px}
-  .item{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
+  .item{cursor:pointer;display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
   .item>div{min-width:0}
   .item img{width:70px;height:84px;object-fit:cover;border-radius:12px;flex:none}
   .item h4{margin:2px 0 2px;font-family:"Cormorant Garamond",serif;font-size:20px;line-height:1.15}
@@ -1200,6 +1200,10 @@ function renderBag(){
     });
     el.querySelector('[data-a="plus"]').addEventListener("click",function(){ if(it.qtd<20) it.qtd++; renderBag(); });
     el.querySelector(".rm").addEventListener("click",function(){ sacola.splice(idx,1); renderBag(); });
+    el.addEventListener("click",function(e){
+      if(e.target.closest("button")) return;
+      closeBag(); openProduct(p);
+    });
     box.appendChild(el);
   });
   document.getElementById("total").textContent=brl(total);
