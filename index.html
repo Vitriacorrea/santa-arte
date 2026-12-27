@@ -321,7 +321,7 @@
   .drawer-handle{position:relative;z-index:3;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;
     width:100%;height:52px;margin:-26px 0 0;padding:0;border:0;background:transparent;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
   .handle-chevron{width:14px;height:14px;border-right:3px solid var(--accent2);border-bottom:3px solid var(--accent2);transform:rotate(45deg);opacity:.85;transition:transform .28s ease;margin-top:-6px}
-  .drawer-foot.expanded .handle-chevron{transform:rotate(225deg);margin-top:6px}
+  .drawer-foot.recolhida .handle-chevron{transform:rotate(225deg);margin-top:6px}
   .handle-chevron.up{transform:rotate(225deg);margin:-8px 0 2px}
   .drawer-home-handle{position:absolute;left:50%;bottom:max(6px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);
     z-index:5;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;width:200px;height:48px;padding:0;border:0;-webkit-tap-highlight-color:transparent;
@@ -1079,7 +1079,7 @@ document.addEventListener("keydown",function(e){ if(e.key==="Escape"){ closeBag(
   var startY=0,startH=0,dragging=false,moved=false;
   function maxH(){ return Math.round(window.innerHeight*.82); }
   function minH(){ return 240; }
-  function setH(h){ var v=Math.max(minH(),Math.min(maxH(),h)); foot.style.maxHeight=v+"px"; foot.classList.toggle("expanded",v>window.innerHeight*.5); }
+  function setH(h){ var v=Math.max(minH(),Math.min(maxH(),h)); foot.style.maxHeight=v+"px"; foot.classList.toggle("recolhida",v<=window.innerHeight*.5); }
   handle.addEventListener("pointerdown",function(e){
     dragging=true;moved=false;startY=e.clientY;startH=foot.getBoundingClientRect().height;foot.classList.add("dragging");
     handle.setPointerCapture(e.pointerId); e.preventDefault();
@@ -1098,8 +1098,7 @@ document.addEventListener("keydown",function(e){ if(e.key==="Escape"){ closeBag(
   handle.addEventListener("pointercancel",endDrag);
   handle.addEventListener("click",function(){
     if(moved){ moved=false; return; }
-    var h=foot.getBoundingClientRect().height;
-    setH(h<window.innerHeight*.5 ? maxH() : minH());
+    setH(foot.classList.contains("recolhida") ? maxH() : minH());
   });
   var home=document.getElementById("drawerHomeHandle"),homeStartY=0,homeDragging=false,homeMoved=false;
   if(home){
