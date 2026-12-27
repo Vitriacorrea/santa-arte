@@ -315,12 +315,16 @@
   .item .qty b{min-width:22px;font-size:15px}
   .rm{border:0;background:none;color:var(--ink2);text-decoration:underline;padding:6px 2px;min-height:40px;font-size:14px}
   .empty{text-align:center;color:var(--ink2);font-weight:300;padding:48px 10px}
-  .drawer-foot{border-top:1px solid var(--line);padding:20px 24px}
-  .total-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
-  .total-row .price{font-size:34px}
-  .drawer-foot .note{font-size:14px;color:var(--ink2);font-weight:300;margin:0 0 16px}
+  .drawer-foot{border-top:2px solid var(--line);padding:18px 24px;background:var(--bg);
+    max-height:74dvh;overflow:auto;box-shadow:0 -12px 30px rgba(74,47,24,.08)}
+  .total-row{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px;
+    background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:13px 16px}
+  .total-row span:first-child{font-size:16px;font-weight:600}
+  .total-row .price{font-size:31px;font-weight:700;white-space:nowrap}
+  .drawer-foot .note{font-size:14.5px;line-height:1.45;color:var(--ink);font-weight:400;margin:0 0 16px;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
   .cep-field{margin:0 0 14px}
-  .cep-field label{display:block;font-size:14px;font-weight:500;margin:0 0 6px}
+  .cep-field label{display:block;font-size:16px;font-weight:700;margin:0 0 8px}
   .cep-field input{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--card);
     border:1px solid var(--line);border-radius:12px;padding:11px 14px}
   .cep-field input::placeholder{color:var(--ink2)}
@@ -336,20 +340,23 @@
   .frete-opcao b{display:block}
   .frete-opcao span{color:var(--ink2);font-size:14px;font-weight:300}
   .frete-opcao strong{white-space:nowrap}
-  .resumo-frete{display:none;border-top:1px solid var(--line);padding-top:12px;margin:0 0 14px}
+  .resumo-frete{display:none;background:var(--card);border:1.5px solid var(--line);border-radius:16px;
+    padding:14px 16px;margin:0 0 16px}
   .resumo-frete.open{display:block}
-  .resumo-frete div{display:flex;justify-content:space-between;gap:16px;margin:4px 0}
-  .resumo-frete .geral{font-weight:700;font-size:18px;margin-top:8px}
-  .pagamento-field{border:0;padding:0;margin:0 0 14px}
-  .pagamento-field legend{font-size:14px;font-weight:500;margin:0 0 6px;padding:0}
+  .resumo-frete div{display:flex;justify-content:space-between;gap:16px;margin:5px 0;font-size:16px}
+  .resumo-frete .geral{font-weight:700;font-size:20px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+  .pagamento-field{border:0;padding:0;margin:0 0 16px}
+  .pagamento-field legend{font-size:16px;font-weight:700;margin:0 0 9px;padding:0}
   .pagamento-opcoes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .pagamento-opcoes.tres{grid-template-columns:1fr 1fr 1fr}
   .pagamento-opcao.oculta{display:none}
   .cep-field.oculto{display:none}
-  .pagamento-opcao{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);
-    border-radius:12px;padding:11px 12px;cursor:pointer;font-size:15px}
-  .pagamento-opcao input{width:auto;height:auto;margin:0;padding:0;accent-color:var(--accent2)}
-  .pagamento-field small{display:block;color:var(--ink2);font-weight:300;margin-top:5px}
+  .pagamento-opcao{display:flex;align-items:center;gap:9px;min-height:62px;background:var(--card);
+    border:1.5px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;font-size:15.5px;line-height:1.25}
+  .pagamento-opcao:has(input:checked){border-color:var(--accent2);background:rgba(154,102,61,.13);
+    font-weight:700;box-shadow:0 0 0 2px rgba(154,102,61,.16)}
+  .pagamento-opcao input{width:20px;height:20px;flex:none;margin:0;padding:0;accent-color:var(--accent2)}
+  .pagamento-field small{display:block;color:var(--ink);font-size:14.5px;line-height:1.45;font-weight:400;margin-top:9px}
   .drawer-foot .btn{width:100%;justify-content:center;font-size:17px}
   .toast{position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     transform:translate(-50%,20px);background:var(--accent2);color:#fff8ec;padding:14px 24px;border-radius:999px;
