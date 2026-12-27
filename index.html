@@ -1075,7 +1075,7 @@ document.addEventListener("keydown",function(e){ if(e.key==="Escape"){ closeBag(
   if(!foot||!handle) return;
   var startY=0,startH=0,dragging=false,moved=false;
   function maxH(){ return Math.round(window.innerHeight*.82); }
-  function minH(){ return 190; }
+  function minH(){ return 240; }
   function setH(h){ foot.style.maxHeight=Math.max(minH(),Math.min(maxH(),h))+"px"; }
   handle.addEventListener("pointerdown",function(e){
     dragging=true;moved=false;startY=e.clientY;startH=foot.getBoundingClientRect().height;foot.classList.add("dragging");
