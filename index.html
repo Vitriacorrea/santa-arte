@@ -316,16 +316,18 @@
   .rm{border:0;background:none;color:var(--ink2);text-decoration:underline;padding:6px 2px;min-height:40px;font-size:14px}
   .empty{text-align:center;color:var(--ink2);font-weight:300;padding:48px 10px}
   .drawer-foot{position:relative;border-top:2px solid var(--line);padding:30px 24px 44px;background:var(--bg);
-    max-height:74dvh;overflow:auto;box-shadow:0 -12px 30px rgba(74,47,24,.08)}
+    max-height:74dvh;overflow:auto;box-shadow:0 -12px 30px rgba(74,47,24,.08);transition:max-height .28s ease}
+  .drawer-foot.dragging{transition:none}
   .drawer-handle{position:relative;z-index:3;display:flex;justify-content:center;align-items:center;
-    width:100%;height:34px;margin:-22px 0 2px;padding:0;border:0;background:transparent;cursor:grab;touch-action:none}
+    width:100%;height:52px;margin:-26px 0 0;padding:0;border:0;background:transparent;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
   .drawer-home-handle{position:absolute;left:50%;bottom:max(6px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);
-    z-index:5;display:flex;justify-content:center;align-items:center;width:150px;height:30px;padding:0;border:0;
+    z-index:5;display:flex;justify-content:center;align-items:center;width:200px;height:48px;padding:0;border:0;-webkit-tap-highlight-color:transparent;
     background:var(--bg);border-radius:999px;box-shadow:0 0 0 6px var(--bg);cursor:grab;touch-action:none}
-  .drawer-home-handle::before{content:"";width:120px;height:6px;border-radius:999px;background:var(--accent2);opacity:.65}
+  .drawer-home-handle::before{content:"";width:140px;height:7px;border-radius:999px;background:var(--accent2);opacity:.8;transition:width .2s ease,opacity .2s ease}
   .drawer-home-handle:active{cursor:grabbing}
   .drawer-home-handle:active::before{opacity:.95}
-  .drawer-handle::before{content:"";width:64px;height:6px;border-radius:999px;background:var(--accent2);opacity:.55}
+  .drawer-handle::before{content:"";width:76px;height:7px;border-radius:999px;background:var(--accent2);opacity:.8;transition:width .2s ease,opacity .2s ease}
+  .drawer-handle:active::before,.drawer-home-handle:active::before{width:96px}
   .drawer-handle:active{cursor:grabbing}
   .drawer-handle:active::before{opacity:.9}
   .total-row{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px;
@@ -1076,7 +1078,7 @@ document.addEventListener("keydown",function(e){ if(e.key==="Escape"){ closeBag(
   function minH(){ return 190; }
   function setH(h){ foot.style.maxHeight=Math.max(minH(),Math.min(maxH(),h))+"px"; }
   handle.addEventListener("pointerdown",function(e){
-    dragging=true;moved=false;startY=e.clientY;startH=foot.getBoundingClientRect().height;
+    dragging=true;moved=false;startY=e.clientY;startH=foot.getBoundingClientRect().height;foot.classList.add("dragging");
     handle.setPointerCapture(e.pointerId); e.preventDefault();
   });
   handle.addEventListener("pointermove",function(e){
@@ -1085,7 +1087,7 @@ document.addEventListener("keydown",function(e){ if(e.key==="Escape"){ closeBag(
     setH(startH-dy);
   });
   function endDrag(){
-    if(!dragging) return; dragging=false;
+    if(!dragging) return; dragging=false;foot.classList.remove("dragging");
     var h=foot.getBoundingClientRect().height;
     setH(h<window.innerHeight*.42 ? minH() : maxH());
   }
@@ -1106,10 +1108,11 @@ document.addEventListener("keydown",function(e){ if(e.key==="Escape"){ closeBag(
       if(!homeDragging) return;
       var dy=e.clientY-homeStartY;
       if(Math.abs(dy)>4) homeMoved=true;
-      if(dy<-55){ homeDragging=false; closeBag(); }
+      home.style.transform="translateX(-50%) translateY("+Math.max(-70,Math.min(0,dy))+"px)";
+      if(dy<-45){ homeDragging=false; home.style.transform=""; closeBag(); }
     });
-    home.addEventListener("pointerup",function(){ homeDragging=false; });
-    home.addEventListener("pointercancel",function(){ homeDragging=false; });
+    home.addEventListener("pointerup",function(){ homeDragging=false; home.style.transform=""; });
+    home.addEventListener("pointercancel",function(){ homeDragging=false; home.style.transform=""; });
     home.addEventListener("click",function(){
       if(homeMoved){ homeMoved=false; return; }
       closeBag();
