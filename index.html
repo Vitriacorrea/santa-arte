@@ -544,6 +544,11 @@
         </div>
       </div>
       <div class="palette-grid" id="paletteGrid"></div>
+      <div class="sec-head" style="margin-top:44px"><div>
+        <h2>Paleta do gesso</h2>
+        <p>Esses são os tons que estou testando nas bandejas em gesso, feitas à mão por mim. Como cada peça é marmorizada uma a uma, o tom final pode variar um pouquinho — é o charme do feito à mão. Me chama pra confirmar a cor da sua encomenda.</p>
+      </div></div>
+      <div class="palette-grid" id="paletteGesso"></div>
     </div>
   </section>
 
@@ -793,39 +798,39 @@
 /* Paleta sob encomenda das peças em impressão 3D — mesma lista da seção
    "Cores sob encomenda" e dos seletores de cor de cada produto. */
 var CORES_3D = [
-  {nome:"Areia", hex:"#e3d0ae",
+  {nome:"Areia", hex:"#D9BE9C",
    desc:"Aquele bege clarinho da areia seca. Combina com tudo e não briga com nada."},
-  {nome:"Creme", hex:"#f3ead8",
+  {nome:"Creme", hex:"#EFE3D0",
    desc:"Quase branco, mas sem ser frio. Fica lindo do lado de dourado."},
-  {nome:"Areia branca", hex:"#e9ddc6",
+  {nome:"Areia branca", hex:"#E8DCC8",
    desc:"Areia clarinha, daquela que não esquenta o pé. Bem levinha."},
-  {nome:"Off white", hex:"#f8f4ec",
+  {nome:"Off white", hex:"#F4EFE6",
    desc:"Branco macio, sem aquele brilho de hospital. O mais clarinho de todos."},
-  {nome:"Marrom", hex:"#7a4b2a",
+  {nome:"Marrom", hex:"#8A5A3B",
    desc:"É a cor das fotos aqui do site. Bem cara de madeira, de casa de praia antiga."},
-  {nome:"Terracota", hex:"#b4654a",
+  {nome:"Terracota", hex:"#C47B5A",
    desc:"Tom de telha e de vaso de barro. Esquenta qualquer cantinho."},
-  {nome:"Mocha", hex:"#8a6a52",
+  {nome:"Mocha", hex:"#6F4E37",
    desc:"Marrom com leite, tipo café da manhã na varanda."},
-  {nome:"Caramelo", hex:"#c08a4e",
+  {nome:"Caramelo", hex:"#B07D4F",
    desc:"Dourado queimadinho, igual pele depois de um dia de praia."},
-  {nome:"Verde sálvia", hex:"#9caf88",
+  {nome:"Verde sálvia", hex:"#A8B79A",
    desc:"Verde apagadinho, tipo folha depois da chuva. Bem tranquilo."},
-  {nome:"Azul mar", hex:"#5b7d8c",
+  {nome:"Azul mar", hex:"#4E7A96",
    desc:"Azul de mar calmo de manhã cedo, antes do vento entrar."},
-  {nome:"Rosa antigo", hex:"#d0a29b",
+  {nome:"Rosa antigo", hex:"#D29AA8",
    desc:"Rosa queimado, bem delicado. Não é rosa de criança, sabe?"},
-  {nome:"Amarelo manteiga", hex:"#eed9a0",
+  {nome:"Amarelo manteiga", hex:"#E8D28A",
    desc:"Amarelinho clarinho, igual sol batendo na parede da cozinha."},
-  {nome:"Coral", hex:"#e8836b",
+  {nome:"Coral", hex:"#E58E73",
    desc:"Laranja rosado bem vivo, cor de pôr do sol no Campeche."},
-  {nome:"Lavanda", hex:"#b7a6d9",
+  {nome:"Lavanda", hex:"#B9A8CC",
    desc:"Lilás apagadinho, bem calminho. Fica lindo com creme e areia."},
-  {nome:"Turquesa", hex:"#4fa8a0",
+  {nome:"Turquesa", hex:"#5FA8A0",
    desc:"Verde-azulado de mar rasinho, quando a água tá transparente."},
-  {nome:"Verde musgo", hex:"#6b7f52",
+  {nome:"Verde musgo", hex:"#5F7052",
    desc:"Verde fechado, de pedra molhada e sombra de árvore."},
-  {nome:"Azul gelo", hex:"#c3d9e2",
+  {nome:"Azul gelo", hex:"#BFD9E8",
    desc:"Azul bem clarinho, quase branco. Fresquinho igual brisa."}
 ];
 /* Padrão de todos os produtos: nome, preço, descrição (o que é · para que serve ·
@@ -833,6 +838,7 @@ var CORES_3D = [
    "fixa" usa corFixa+corHex; "uma" usa corPadrao; "duas" usa partesCor
    com nome e cor padrão de cada parte. Sem modoCor, corFixa indica "fixa"
    e os demais produtos usam "uma", para manter catálogos antigos válidos. */
+var CORES_GESSO=[{nome:"Verde-azulado",hex:"#9FB3B0"},{nome:"Sálvia",hex:"#C9CDB8"},{nome:"Oliva",hex:"#D6D3AC"},{nome:"Amarelo",hex:"#EAD9A8"},{nome:"Malva",hex:"#C98CA6"},{nome:"Lavanda",hex:"#C4B3D6"},{nome:"Azul",hex:"#A9C6D8"},{nome:"Turquesa",hex:"#B8D4D8"},{nome:"Terracota",hex:"#C97E6B"},{nome:"Rosa",hex:"#E3A7B8"},{nome:"Blush",hex:"#EBC9C4"},{nome:"Rosé",hex:"#E2BEC6"},{nome:"Laranja",hex:"#DEA583"},{nome:"Pêssego",hex:"#EBC3A6"},{nome:"Bege",hex:"#D9C6AE"},{nome:"Creme",hex:"#EFE3D0"},{nome:"Preto",hex:"#2B2B2B"},{nome:"Cinza escuro",hex:"#7A7A7A"},{nome:"Cinza claro",hex:"#C9C9C9"},{nome:"Branco",hex:"#F4EFE6"}];
 var PRODUTOS = [];
 fetch("produtos.json", {cache:"no-store"}).then(function(r){return r.json();}).then(function(d){ PRODUTOS = Array.isArray(d) ? d : (d.produtos || []); renderGrid("todos"); renderBag(); }).catch(function(){ var g=document.getElementById("grid"); if(g) g.innerHTML="<p>Não foi possível carregar o catálogo agora.</p>"; });
 
@@ -899,6 +905,14 @@ CORES_3D.forEach(function(c){
     '<div class="swatch-dot" role="img" aria-label="Amostra da cor '+esc(c.nome)+'" style="background:'+corSegura(c.hex)+'"></div>' +
     '<h3>'+esc(c.nome)+'</h3><p>'+esc(c.desc)+'</p>';
   paletteGrid.appendChild(card);
+});
+var paletteGesso = document.getElementById("paletteGesso");
+CORES_GESSO.forEach(function(c){
+  var card = document.createElement("article"); card.className="swatch-card";
+  card.innerHTML =
+    '<div class="swatch-dot" role="img" aria-label="Amostra da cor '+esc(c.nome)+'" style="background:'+corSegura(c.hex)+'"></div>' +
+    '<h3>'+esc(c.nome)+'</h3>';
+  paletteGesso.appendChild(card);
 });
 document.querySelectorAll(".chip").forEach(function(ch){
   ch.addEventListener("click",function(){
