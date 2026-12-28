@@ -1165,7 +1165,6 @@ document.addEventListener("keydown",function(e){ if(e.key==="Escape"){ if(overla
       if(!homeDragging) return;
       var dy=e.clientY-homeStartY;
       if(Math.abs(dy)>4) homeMoved=true;
-      home.style.transform="translateY("+Math.max(-70,Math.min(0,dy))+"px)";
       if(dy<-45){ homeDragging=false; home.style.transform=""; closeBag(); }
     });
     home.addEventListener("pointerup",function(){ homeDragging=false; home.style.transform=""; });
