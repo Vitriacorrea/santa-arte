@@ -1039,7 +1039,7 @@ function openProduct(p){
       }));
     });
     var notaPedra2=document.createElement("p"); notaPedra2.className="desc"; notaPedra2.style.cssText="font-size:13.5px;margin-top:8px";
-    notaPedra2.textContent="Os tons pedra, com pontinhos, têm acréscimo de "+brl(acrescimoPedra(p))+" por parte escolhida nessa cor.";
+    notaPedra2.textContent="As cores pedra, com pontinhos, têm acréscimo de "+brl(acrescimoPedra(p))+" por parte escolhida nessa cor.";
     opts.appendChild(notaPedra2);
   } else if(p.variantes){
     escolha=p.variantes[0].nome;
@@ -1067,7 +1067,7 @@ function openProduct(p){
     },listaCores));
     if(p.cat!=="gesso"){
       var notaPedra=document.createElement("p"); notaPedra.className="desc"; notaPedra.style.cssText="font-size:13.5px;margin-top:8px";
-      notaPedra.textContent="Os tons pedra, com pontinhos, têm acréscimo de "+brl(acrescimoPedra(p))+" por peça.";
+      notaPedra.textContent="As cores pedra, com pontinhos, têm acréscimo de "+brl(acrescimoPedra(p))+" por peça.";
       opts.appendChild(notaPedra);
     }
   }
