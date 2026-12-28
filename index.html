@@ -852,6 +852,7 @@ var CORES_GESSO=[{nome:"Verde-azulado",hex:"#9FB3B0"},{nome:"Sálvia",hex:"#C9CD
 var PRODUTOS = [];
 fetch("produtos.json", {cache:"no-store"}).then(function(r){return r.json();}).then(function(d){ PRODUTOS = Array.isArray(d) ? d : (d.produtos || []); renderGrid("todos"); renderBag(); }).catch(function(){ var g=document.getElementById("grid"); if(g) g.innerHTML="<p>Não foi possível carregar o catálogo agora.</p>"; });
 
+function precoItem(p,escolha){ return p.preco + (escolha && escolha.indexOf("Pedra")===0 ? 10 : 0); }
 function brl(v){ return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}); }
 /* tudo que entra via innerHTML passa por aqui — catálogo é fixo no código,
    mas assim nenhum texto vira HTML/script se a lista mudar um dia */
@@ -1028,7 +1029,7 @@ function openProduct(p){
     var partes=partesCor(p);
     var coresEscolhidas=partes.map(function(parte){ return parte.padrao; });
     var atualizarEscolha=function(){
-      escolha=partes.map(function(parte,i){ return parte.nome+": "+coresEscolhidas[i]; }).join(" · ");
+      escolha=partes.map(function(parte,i){ return parte.nome+": "+coresEscolhidas[i]; }).join(" · "); document.getElementById("mPrice").textContent=brl(p.preco + coresEscolhidas.filter(function(c){return c.indexOf("Pedra")===0;}).length*10);
     };
     atualizarEscolha();
     partes.forEach(function(parte,i){
@@ -1058,7 +1059,13 @@ function openProduct(p){
     mostrarFotos(p,thumbs,mainImg);
     opts.appendChild(criarSeletorCor(p.cat==="gesso"?"Cor do gesso":"Cor sob encomenda",escolha,function(cor){
       escolha=cor;
+      document.getElementById("mPrice").textContent=brl(precoItem(p,escolha));
     },listaCores));
+    if(p.cat!=="gesso"){
+      var notaPedra=document.createElement("p"); notaPedra.className="desc"; notaPedra.style.cssText="font-size:13.5px;margin-top:8px";
+      notaPedra.textContent="Os tons pedra, com pontinhos, têm acréscimo de R$ 10,00 por peça.";
+      opts.appendChild(notaPedra);
+    }
   }
   overlay.classList.add("open");
   document.body.style.overflow="hidden";
@@ -1239,16 +1246,16 @@ function renderBag(){
     box.innerHTML='<div class="empty">Sua sacola tá vazia por enquanto.<br>Escolhe uma peça pra começar 🤎</div>';
   }
   sacola.forEach(function(it,idx){
-    var p=byId(it.id); if(!p) return; total+=p.preco*it.qtd; count+=it.qtd;
+    var p=byId(it.id); if(!p) return; total+=precoItem(p,it.escolha)*it.qtd; count+=it.qtd;
     var el=document.createElement("div"); el.className="item";
     el.innerHTML='<img src="'+esc(imgDaEscolha(p,it.escolha))+'" alt="'+esc(p.nome)+'" decoding="async" />' +
       '<div style="flex:1"><h4>'+esc(p.nome)+'</h4>' +
-      '<div class="sub">'+(modoCor(p)==="duas" ? "Cores: " : "Cor: ")+esc(it.escolha)+' · '+brl(p.preco)+'</div>' +
+      '<div class="sub">'+(modoCor(p)==="duas" ? "Cores: " : "Cor: ")+esc(it.escolha)+' · '+brl(precoItem(p,it.escolha))+'</div>' +
       '<div class="row"><div class="qty">' +
         '<button type="button" data-a="minus" aria-label="Diminuir">−</button><b>'+it.qtd+'</b>' +
         '<button type="button" data-a="plus" aria-label="Aumentar">+</button></div>' +
       '<button type="button" class="rm">remover</button>' +
-      '<b style="margin-left:auto">'+brl(p.preco*it.qtd)+'</b></div></div>';
+      '<b style="margin-left:auto">'+brl(precoItem(p,it.escolha)*it.qtd)+'</b></div></div>';
     el.querySelector('[data-a="minus"]').addEventListener("click",function(){
       it.qtd--; if(it.qtd<1) sacola.splice(idx,1); renderBag();
     });
@@ -1275,8 +1282,8 @@ function renderBag(){
 function textoPedido(){
   var linhas=["Oi! Quero fazer um pedido 🤎", ""], total=0;
   sacola.forEach(function(it){
-    var p=byId(it.id); if(!p) return; total+=p.preco*it.qtd;
-    linhas.push("• "+it.qtd+"x "+p.nome+" ("+it.escolha+") — "+brl(p.preco*it.qtd));
+    var p=byId(it.id); if(!p) return; total+=precoItem(p,it.escolha)*it.qtd;
+    linhas.push("• "+it.qtd+"x "+p.nome+" ("+it.escolha+") — "+brl(precoItem(p,it.escolha)*it.qtd));
   });
   linhas.push("", "Total das peças: "+brl(total));
   if(recebimentoPedido==="local"){
