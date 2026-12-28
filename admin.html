@@ -123,6 +123,7 @@ function render(){
  <div>${campo(p,i,'material','Material')}</div></div>
  ${campo(p,i,'tag','Etiqueta')}
  ${secaoCores(p,i)}
+ ${p.cat==='3d'?campo(p,i,'acrescimoPedra','Acréscimo tons pedra (R$, vazio = automático: 10 ou 20 nas grandes)','number'):''}
  ${secaoEnvio(p,i)}
  <label>Descrição</label><textarea data-i="${i}" data-k="desc">${escText(p.desc)}</textarea>
  <label>Foto principal (endereço ou caminho)</label><input data-i="${i}" data-k="fotoUrl" value="${escAttr(p.fotos&&p.fotos[0])}" placeholder="fotos/nome.jpg ou https://...">
@@ -140,6 +141,7 @@ function render(){
    }
    if(k==='fotoUrl'){p.fotos=p.fotos||[];p.fotos[0]=el.value.trim();}
    else if(k==='preco')p.preco=parseFloat(el.value.replace(',','.'))||0;
+   else if(k==='acrescimoPedra'){const v=parseFloat(el.value.replace(',','.')); if(isNaN(v))delete p.acrescimoPedra; else p.acrescimoPedra=v;}
    else if(k==='modoCor'){
      p.modoCor=el.value; prepararCores(p);
      const y=window.scrollY; render(); window.scrollTo(0,y);
