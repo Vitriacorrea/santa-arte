@@ -989,7 +989,35 @@ function openProduct(p){
   var opts=document.getElementById("mOptions"); opts.innerHTML="";
   var mainImg=document.getElementById("mImg");
 
-  if(modoCor(p)==="fixa"){
+  if(p.cat==="gesso"){
+    mostrarFotos(p,thumbs,mainImg);
+    var acabamento="Marmorizado";
+    var cor1=CORES_GESSO.some(function(c){return c.nome===p.corPadrao;})?p.corPadrao:CORES_GESSO[0].nome;
+    var cor2="Branco";
+    var atualizarGesso=function(){
+      escolha=acabamento==="Marmorizado" ? "Marmorizado: "+cor1+" + "+cor2 : "Liso: "+cor1;
+    };
+    atualizarGesso();
+    var labelAcab=document.createElement("div"); labelAcab.className="opt-label"; labelAcab.textContent="Acabamento";
+    var rowAcab=document.createElement("div"); rowAcab.className="variant-btns";
+    var blocoCor2=document.createElement("div");
+    ["Liso","Marmorizado"].forEach(function(op){
+      var b=document.createElement("button"); b.type="button"; b.textContent=op;
+      b.setAttribute("aria-pressed", op===acabamento ? "true" : "false");
+      b.addEventListener("click",function(){
+        acabamento=op;
+        rowAcab.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+        b.setAttribute("aria-pressed","true");
+        blocoCor2.style.display=acabamento==="Marmorizado" ? "" : "none";
+        atualizarGesso();
+      });
+      rowAcab.appendChild(b);
+    });
+    opts.appendChild(labelAcab); opts.appendChild(rowAcab);
+    opts.appendChild(criarSeletorCor("Cor principal",cor1,function(cor){ cor1=cor; atualizarGesso(); },CORES_GESSO));
+    blocoCor2.appendChild(criarSeletorCor("Segunda cor do marmorizado",cor2,function(cor){ cor2=cor; atualizarGesso(); },CORES_GESSO));
+    opts.appendChild(blocoCor2);
+  } else if(modoCor(p)==="fixa"){
     escolha=p.corFixa || "Fixa";
     mainImg.src=p.fotos[0]; mainImg.alt=p.nome+" — "+escolha;
     var labelFixa=document.createElement("div"); labelFixa.className="opt-label";
