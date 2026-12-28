@@ -887,7 +887,7 @@ function corResumo(p){
   var modo=modoCor(p);
   if(modo==="fixa") return "Cor: "+(p.corFixa || "Fixa");
   if(modo==="duas") return "2 cores pra escolher";
-  return ""+CORES_3D.length+" cores pra escolher";
+  return ""+(p.cat==="gesso"?CORES_GESSO.length:CORES_3D.length)+" cores pra escolher";
 }
 var grid = document.getElementById("grid");
 function renderGrid(filtro){
