@@ -448,7 +448,7 @@
       <a href="#personalizado">Personalizado</a>
       <a href="#sobre">Sobre</a>
       <a href="#como-pedir">Como pedir</a>
-      <a href="#politicas">Políticas</a>
+      <a href="#politicas">Políticas</a> · <a href="#privacidade">Privacidade</a> · <a href="#termos">Termos</a>
     </nav>
     <button class="bag-btn" id="openBag" type="button">Sacola <span class="bag-count" id="bagCount">0</span></button>
   </div>
@@ -685,6 +685,8 @@
   </section>
 </main>
 
+<section id="privacidade"><div class="wrap"><h2>Privacidade</h2><p>A Santa Arte usa os dados que você envia pelo WhatsApp ou e-mail só para atender o pedido, calcular frete e entregar sua peça. O site guarda sua sacola e suas escolhas no seu próprio navegador, para você não perder o pedido ao recarregar a página. Não vendemos seus dados. Para pedir correção ou exclusão dos seus dados, chame no WhatsApp ou em santaartesc2025@gmail.com.</p></div></section>
+<section id="termos"><div class="wrap"><h2>Termos de uso e compra</h2><p>As peças são feitas sob encomenda. A produção começa depois da confirmação do pagamento total, por Pix ou crédito por link, e leva no máximo 14 dias corridos, sem contar o envio. Cores podem variar um pouco por serem feitas à mão ou impressas sob encomenda. Se a peça chegar com defeito ou diferente do pedido, chame em até 7 dias do recebimento para combinarmos troca, reparo ou reembolso. Peça personalizada sem defeito não entra em troca por arrependimento depois da produção iniciada, salvo o que a lei garantir.</p></div></section>
 <footer>
   <div class="wrap foot">
     <div>
@@ -697,8 +699,8 @@
       </div>
     </div>
     <div>
-      <p><a href="#links">Links da bio</a> · <a href="#produtos">Produtos</a> · <a href="#cores">Cores</a> · <a href="#personalizado">Personalizado</a> · <a href="#sobre">Sobre</a> · <a href="#como-pedir">Como pedir</a> · <a href="#politicas">Políticas</a></p>
-      <p>Feito à mão em SC. 🤎</p>
+      <p><a href="#links">Links da bio</a> · <a href="#produtos">Produtos</a> · <a href="#cores">Cores</a> · <a href="#personalizado">Personalizado</a> · <a href="#sobre">Sobre</a> · <a href="#como-pedir">Como pedir</a> · <a href="#politicas">Políticas</a> · <a href="#privacidade">Privacidade</a> · <a href="#termos">Termos</a></p>
+      <p>Santa Arte · São José, Santa Catarina · santaartesc2025@gmail.com</p><p>Feito à mão em SC. 🤎</p>
     </div>
   </div>
 </footer>
@@ -1545,5 +1547,7 @@ function sincronizarBio(){
 window.addEventListener("hashchange", sincronizarBio);
 sincronizarBio();
 </script>
+<div id="cookieBanner" style="display:none;position:fixed;left:16px;right:16px;bottom:16px;z-index:999;background:#fff8ef;border:1px solid #d8c7ac;border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(90,60,30,.18);font-size:14px">Usamos só o armazenamento do seu navegador para guardar sua sacola. <a href="#privacidade">Privacidade</a> <button id="cookieOk" style="margin-left:10px;border:0;border-radius:999px;padding:8px 14px;background:#8a5a3b;color:#fff">Entendi</button></div>
+<script>try{if(!localStorage.getItem("santaArteCookies")){document.getElementById("cookieBanner").style.display="block";document.getElementById("cookieOk").onclick=function(){localStorage.setItem("santaArteCookies","1");document.getElementById("cookieBanner").style.display="none";};}}catch(e){}</script>
 </body>
 </html>
