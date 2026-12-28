@@ -850,7 +850,7 @@ var CORES_3D = [
    "fixa" usa corFixa+corHex; "uma" usa corPadrao; "duas" usa partesCor
    com nome e cor padrão de cada parte. Sem modoCor, corFixa indica "fixa"
    e os demais produtos usam "uma", para manter catálogos antigos válidos. */
-var CORES_GESSO=[{nome:"Verde-azulado",hex:"#9FB3B0"},{nome:"Sálvia",hex:"#C9CDB8"},{nome:"Oliva",hex:"#D6D3AC"},{nome:"Amarelo",hex:"#EAD9A8"},{nome:"Malva",hex:"#C98CA6"},{nome:"Lavanda",hex:"#C4B3D6"},{nome:"Azul",hex:"#A9C6D8"},{nome:"Turquesa",hex:"#B8D4D8"},{nome:"Terracota",hex:"#C97E6B"},{nome:"Rosa",hex:"#E3A7B8"},{nome:"Blush",hex:"#EBC9C4"},{nome:"Rosé",hex:"#E2BEC6"},{nome:"Laranja",hex:"#DEA583"},{nome:"Pêssego",hex:"#EBC3A6"},{nome:"Bege",hex:"#D9C6AE"},{nome:"Creme",hex:"#EFE3D0"},{nome:"Preto",hex:"#2B2B2B"},{nome:"Cinza escuro",hex:"#7A7A7A"},{nome:"Cinza claro",hex:"#C9C9C9"},{nome:"Branco",hex:"#F4EFE6"}];
+var CORES_GESSO=[{nome:"Verde-azulado",hex:"#9FB3B0"},{nome:"Sálvia",hex:"#C9CDB8"},{nome:"Oliva",hex:"#D6D3AC"},{nome:"Amarelo",hex:"#EAD9A8"},{nome:"Malva",hex:"#C98CA6"},{nome:"Lavanda",hex:"#C4B3D6"},{nome:"Azul",hex:"#A9C6D8"},{nome:"Turquesa",hex:"#B8D4D8"},{nome:"Terracota",hex:"#C97E6B"},{nome:"Rosa",hex:"#E3A7B8"},{nome:"Blush",hex:"#EBC9C4"},{nome:"Rosé",hex:"#E2BEC6"},{nome:"Laranja",hex:"#DEA583"},{nome:"Pêssego",hex:"#EBC3A6"},{nome:"Bege",hex:"#D9C6AE"},{nome:"Creme",hex:"#EFE3D0"},{nome:"Preto",hex:"#2B2B2B"},{nome:"Cinza escuro",hex:"#7A7A7A"},{nome:"Cinza claro",hex:"#C9C9C9"},{nome:"Branco",hex:"#F4EFE6"},{nome:"Marrom",hex:"#8A5A3B"}];
 var PRODUTOS = [];
 fetch("produtos.json", {cache:"no-store"}).then(function(r){return r.json();}).then(function(d){ PRODUTOS = Array.isArray(d) ? d : (d.produtos || []); renderGrid("todos"); renderBag(); }).catch(function(){ var g=document.getElementById("grid"); if(g) g.innerHTML="<p>Não foi possível carregar o catálogo agora.</p>"; });
 
@@ -951,14 +951,15 @@ function mostrarFotos(p,thumbs,mainImg){
     });
   }
 }
-function criarSeletorCor(rotulo,inicial,aoEscolher){
-  var selecionada=corValida(inicial);
+function criarSeletorCor(rotulo,inicial,aoEscolher,lista){
+  lista=lista||CORES_3D;
+  var selecionada=lista.some(function(c){return c.nome===inicial;})?inicial:lista[0].nome;
   var bloco=document.createElement("div");
   var label=document.createElement("div"); label.className="opt-label";
   label.innerHTML=esc(rotulo)+' · <span style="text-transform:none;letter-spacing:0">'+esc(selecionada)+'</span>';
   var nomeSelecionado=label.querySelector("span");
   var sw=document.createElement("div"); sw.className="swatches";
-  CORES_3D.forEach(function(c){
+  lista.forEach(function(c){
     var b=document.createElement("button"); b.type="button"; b.className="sw";
     b.style.background=corSegura(c.hex); b.title=c.nome;
     b.setAttribute("aria-label",rotulo+": "+c.nome);
@@ -1026,11 +1027,12 @@ function openProduct(p){
     });
     opts.appendChild(label); opts.appendChild(row);
   } else {
-    escolha=corValida(p.corPadrao);
+    var listaCores=p.cat==="gesso"?CORES_GESSO:CORES_3D;
+    escolha=listaCores.some(function(c){return c.nome===p.corPadrao;})?p.corPadrao:listaCores[0].nome;
     mostrarFotos(p,thumbs,mainImg);
-    opts.appendChild(criarSeletorCor("Cor sob encomenda",escolha,function(cor){
+    opts.appendChild(criarSeletorCor(p.cat==="gesso"?"Cor do gesso":"Cor sob encomenda",escolha,function(cor){
       escolha=cor;
-    }));
+    },listaCores));
   }
   overlay.classList.add("open");
   document.body.style.overflow="hidden";

@@ -28,7 +28,7 @@ const OWNER='Vitriacorrea', REPO='santa-arte', BRANCH='main';
 let produtos=[], sha=null;
 const $=id=>document.getElementById(id);
 const token=()=>localStorage.getItem('santaArteGithubToken')||'';
-const CORES=['Areia','Creme','Areia branca','Off white','Marrom','Terracota','Mocha','Caramelo','Verde sálvia','Azul mar','Rosa antigo','Amarelo manteiga','Coral','Lavanda','Turquesa','Verde musgo','Azul gelo'];
+const CORES=['Areia','Creme','Areia branca','Off white','Marrom','Terracota','Mocha','Caramelo','Verde sálvia','Azul mar','Rosa antigo','Amarelo manteiga','Coral','Lavanda','Turquesa','Verde musgo','Azul gelo','Preto','Cinza escuro','Cinza claro','Branco','Pedra areia','Pedra cinza','Verde-azulado','Sálvia','Oliva','Amarelo','Malva','Azul','Turquesa','Rosa','Blush','Rosé','Laranja','Pêssego','Bege'];
 const escAttr=v=>String(v??'').replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const escText=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const modoCor=p=>['fixa','uma','duas'].includes(p.modoCor)?p.modoCor:(p.corFixa?'fixa':'uma');
@@ -105,7 +105,7 @@ function secaoCores(p,i){
   <div class="row"><div><label>Nome da parte 2</label><input data-i="${i}" data-k="parte2Nome" value="${escAttr(partes[1].nome)}"></div><div>${campoCor(i,'parte2Padrao','Cor padrão da parte 2',partes[1].padrao)}</div></div>
   <small>A cliente escolhe uma cor para cada parte. Isso vale só para este produto.</small>`;
  }else{
-  campos=`${campoCor(i,'corPadrao','Cor padrão na foto',p.corPadrao)}<small>A cliente escolhe 1 cor entre as 17 cores sob encomenda.</small>`;
+  campos=`${campoCor(i,'corPadrao','Cor padrão na foto',p.corPadrao)}<small>A cliente escolhe 1 cor na paleta da categoria da peça.</small>`;
  }
  return `<label>Como é a cor dessa peça?</label><select data-i="${i}" data-k="modoCor">
   <option value="fixa" ${modo==='fixa'?'selected':''}>Cor fixa</option>

@@ -8,8 +8,6 @@
     "desc": "Bandeja ondulada de gesso cor de areia, feita à mão por mim. Boa pra largar anel, brinco e pulseira quando você chega em casa. Como faço uma por uma, nenhuma sai igualzinha à outra.",
     "tamanho": "21 × 15 cm",
     "material": "Gesso artesanal",
-    "corFixa": "Areia",
-    "corHex": "#e7d8bd",
     "envio": {
       "pesoGramas": 500,
       "comprimentoCm": 25,
@@ -19,7 +17,9 @@
     },
     "fotos": [
       "fotos/praia-do-sonho-1.jpg"
-    ]
+    ],
+    "modoCor": "uma",
+    "corPadrao": "Bege"
   },
   {
     "id": "praia-mole",
@@ -30,8 +30,6 @@
     "desc": "Bandeja ondulada de gesso azul marmorizado, bem cor de mar batendo na pedra. Pra deixar anel, brinco e o que você tira no fim do dia. O marmorizado muda toda vez, então a sua vai ser só sua.",
     "tamanho": "21 × 15 cm",
     "material": "Gesso artesanal",
-    "corFixa": "Azul marmorizado",
-    "corHex": "#7d9db5",
     "envio": {
       "pesoGramas": 500,
       "comprimentoCm": 25,
@@ -41,7 +39,9 @@
     },
     "fotos": [
       "fotos/praia-mole-1.jpg"
-    ]
+    ],
+    "modoCor": "uma",
+    "corPadrao": "Azul"
   },
   {
     "id": "jurere",
@@ -52,8 +52,6 @@
     "desc": "Bandeja oval de gesso rosa marmorizado, feita à mão. Cabe gloss, brinco, chave, uma velinha — o que estiver perdido pela bancada. O desenho do rosa nunca se repete.",
     "tamanho": "18 × 9,5 cm",
     "material": "Gesso artesanal",
-    "corFixa": "Rosa marmorizado",
-    "corHex": "#e3b7b0",
     "envio": {
       "pesoGramas": 350,
       "comprimentoCm": 22,
@@ -63,7 +61,9 @@
     },
     "fotos": [
       "fotos/jurere-1.jpg"
-    ]
+    ],
+    "modoCor": "uma",
+    "corPadrao": "Rosa"
   },
   {
     "id": "daniela",
@@ -74,8 +74,6 @@
     "desc": "Bandeja oval de gesso amarelo manteiga, daquele amarelinho clarinho que alegra o banheiro. Pra gloss, brinco, chave ou uma vela. Faço uma por uma, então sempre tem um detalhezinho diferente.",
     "tamanho": "18 × 9,5 cm",
     "material": "Gesso artesanal",
-    "corFixa": "Amarelo manteiga",
-    "corHex": "#eed9a0",
     "envio": {
       "pesoGramas": 350,
       "comprimentoCm": 22,
@@ -85,7 +83,9 @@
     },
     "fotos": [
       "fotos/daniela-1.jpg"
-    ]
+    ],
+    "modoCor": "uma",
+    "corPadrao": "Amarelo"
   },
   {
     "id": "santo-antonio",
@@ -96,8 +96,6 @@
     "desc": "Bandeja oval de gesso marrom, bem tom de madeira. Combina com tudo e esconde bem o uso do dia a dia. Pra gloss, brinco, chave ou uma velinha acesa no banho.",
     "tamanho": "18 × 9,5 cm",
     "material": "Gesso artesanal",
-    "corFixa": "Marrom",
-    "corHex": "#7a4b2a",
     "envio": {
       "pesoGramas": 350,
       "comprimentoCm": 22,
@@ -107,7 +105,9 @@
     },
     "fotos": [
       "fotos/santo-antonio-1.jpg"
-    ]
+    ],
+    "modoCor": "uma",
+    "corPadrao": "Marrom"
   },
   {
     "id": "expositor",
